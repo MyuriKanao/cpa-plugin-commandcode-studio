@@ -1,0 +1,2628 @@
+<!doctype html>
+<html lang="zh-CN" data-version="{{VERSION}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<title>Command Code</title>
+<link rel="icon" type="image/svg+xml" href="{{LOGO}}">
+<style>
+:root {
+  --bg-secondary: #faf9f5;
+  --bg-primary: #f0eee8;
+  --bg-tertiary: #e9e6df;
+  --bg-hover: var(--bg-tertiary);
+  --floating-surface: #fffdf9;
+  --floating-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  --text-primary: #2d2a26;
+  --text-secondary: #6d6760;
+  --text-tertiary: #a29c95;
+  --text-quaternary: #c0bab3;
+  --border-color: #e3e1db;
+  --border-primary: #d5d2cb;
+  --border-hover: #cecac4;
+  --primary-color: #8b8680;
+  --primary-hover: #7f7a74;
+  --primary-active: #726d67;
+  --primary-contrast: #ffffff;
+  --success-color: #10b981;
+  --quota-medium-color: #e0aa14;
+  --warning-color: #c65746;
+  --error-color: #c65746;
+  --danger-color: var(--error-color);
+  --warning-bg: rgba(198, 87, 70, 0.12);
+  --warning-border: rgba(198, 87, 70, 0.35);
+  --warning-text: var(--warning-color);
+  --count-badge-bg: rgba(139, 134, 128, 0.18);
+  --count-badge-text: var(--primary-active);
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 18px -3px rgb(0 0 0 / 0.1);
+  --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  --primary-10: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  --primary-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --amber-color: #d97706;
+  --amber-text: #92400e;
+  --amber-10: color-mix(in srgb, var(--amber-color) 10%, transparent);
+  --amber-30: color-mix(in srgb, var(--amber-color) 30%, transparent);
+  --destructive-10: color-mix(in srgb, var(--error-color) 10%, transparent);
+  --viz-success: #10b981;
+  --viz-failure: #c65746;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 160ms;
+  --dur-hover: 200ms;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  color-scheme: light;
+}
+[data-theme='white'] {
+  --bg-secondary: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-tertiary: #f6f6f6;
+  --floating-surface: #ffffff;
+  --floating-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+  --border-color: #e5e5e5;
+  --border-primary: #d9d9d9;
+  --border-hover: #cccccc;
+}
+[data-theme='dark'] {
+  --bg-secondary: #151412;
+  --bg-primary: #1d1b18;
+  --bg-tertiary: #262320;
+  --bg-hover: #2e2a26;
+  --floating-surface: #2a2723;
+  --floating-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  --text-primary: #f6f4f1;
+  --text-secondary: #c9c3bb;
+  --text-tertiary: #9c958d;
+  --text-quaternary: #6f6962;
+  --border-color: #3a3530;
+  --border-primary: #4a453f;
+  --border-hover: #5a544d;
+  --primary-hover: #9a948e;
+  --primary-active: #a6a099;
+  --quota-medium-color: #ffd862;
+  --warning-bg: rgba(198, 87, 70, 0.22);
+  --warning-border: rgba(198, 87, 70, 0.45);
+  --warning-text: #f1b0a6;
+  --count-badge-bg: rgba(139, 134, 128, 0.28);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+  --amber-color: #f59e0b;
+  --amber-text: #fcd34d;
+  --amber-10: color-mix(in srgb, var(--amber-color) 14%, transparent);
+  --amber-30: color-mix(in srgb, var(--amber-color) 38%, transparent);
+  --destructive-10: color-mix(in srgb, var(--error-color) 14%, transparent);
+  --viz-success: #0fae78;
+  --viz-failure: #cf4b3a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: 14px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.mono, code { font-family: var(--mono); }
+.ico { display: block; flex-shrink: 0; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 28px 28px 40px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hero-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-mark {
+  width: 48px; height: 48px; flex: 0 0 48px; border-radius: 13px; overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border-color);
+}
+.brand-mark img, .acct-mark img { display: block; width: 100%; height: 100%; }
+.title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.page-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.page-desc { margin: 4px 0 0; color: var(--text-secondary); max-width: 760px; }
+.hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-color);
+  font-size: 12px; font-family: var(--mono);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: 8px; padding: 10px 14px;
+  font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none;
+  cursor: pointer; background: var(--bg-secondary); color: var(--text-primary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+    transform var(--dur-press) var(--ease-out-strong);
+}
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn-primary { background: var(--primary-color); border-color: var(--primary-color); color: var(--primary-contrast); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+.btn-secondary { background: var(--bg-tertiary); border-color: var(--border-color); }
+.btn-secondary:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-hover); }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-tertiary); color: var(--text-primary); }
+.btn-danger { background: var(--error-color); border-color: var(--error-color); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #b64c3c; border-color: #b64c3c; }
+.btn-sm { padding: 7px 10px; font-size: 13px; gap: 6px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+[data-theme='dark'] .btn, [data-theme='dark'] .btn-secondary, [data-theme='dark'] .btn-ghost { color: #fff; }
+.icon-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border-radius: 8px; border: 1px solid var(--border-color); background: transparent;
+  color: var(--text-secondary); cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+    transform var(--dur-press) var(--ease-out-strong);
+}
+.icon-button:active:not(:disabled) { transform: scale(0.96); }
+.icon-button:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-hover); background: var(--bg-tertiary); }
+.icon-button.danger { color: var(--danger-color); border-color: color-mix(in srgb, var(--danger-color) 28%, transparent); }
+.icon-button.danger:hover:not(:disabled) {
+  color: var(--danger-color); background: var(--destructive-10);
+  border-color: color-mix(in srgb, var(--danger-color) 45%, transparent);
+}
+.btn:focus-visible, .icon-button:focus-visible, .seg button:focus-visible, .model-chip:focus-visible,
+.modal-close:focus-visible, a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent); border-top-color: currentColor;
+  animation: spin 0.8s linear infinite;
+}
+.spinning { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- overview tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 12px; }
+.tile {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px 15px; border-radius: 14px;
+  border: 1px solid var(--border-color); background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+}
+.tile-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile-value {
+  display: flex; align-items: baseline; gap: 4px; font-size: 24px; font-weight: 700; line-height: 1.15;
+  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile-value small { margin-left: 2px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text-tertiary); }
+.tile-value .ok { color: var(--viz-success); }
+.tile-value .bad { color: var(--viz-failure); }
+.tile-value .sep { font-size: 15px; font-weight: 600; color: var(--text-quaternary); }
+.tile-value .na { font-size: 22px; }
+.tile-sub { font-family: var(--mono); font-size: 11px; line-height: 1.45; color: var(--text-tertiary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tile-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tile-chips .plan-value { padding: 1px 7px; font-size: 11px; }
+
+
+/* ---------- cards & forms ---------- */
+.card {
+  background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 24px;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.card-title { margin: 0; font-size: 18px; font-weight: 700; }
+.card-desc { margin: -6px 0 16px; color: var(--text-secondary); font-size: 13px; max-width: 900px; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); }
+.seg button {
+  border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  transition: background-color var(--dur-hover) var(--ease-out-strong), color var(--dur-hover) var(--ease-out-strong);
+}
+.seg button[aria-selected='true'] { background: var(--bg-secondary); color: var(--text-primary); box-shadow: var(--shadow); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.span-2 { grid-column: 1 / -1; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
+.form-group > label { font-weight: 600; }
+.opt { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--text-tertiary); }
+.hint { color: var(--text-secondary); font-size: 13px; }
+.input {
+  width: 100%; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px;
+  background: var(--bg-secondary); color: var(--text-primary); font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.input::placeholder { color: var(--text-tertiary); }
+.input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(139, 134, 128, 0.18); }
+.input.mono { font-size: 13px; }
+textarea.input { resize: vertical; min-height: 104px; line-height: 1.5; }
+.input-wrap { position: relative; display: flex; }
+.input-wrap .input { padding-right: 44px; }
+.input-wrap .icon-button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); border-color: transparent; }
+.input-wrap .icon-button:active:not(:disabled) { transform: translateY(-50%) scale(0.96); }
+.input-sm { width: 240px; padding: 7px 10px; font-size: 13px; }
+.form-foot { display: flex; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
+.zdr-block { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; min-width: 0; }
+.note {
+  display: flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; padding: 10px 12px; border-radius: 8px;
+  background: var(--primary-8); border: 1px solid color-mix(in srgb, var(--primary-color) 18%, transparent);
+  color: var(--text-secondary); font-size: 12.5px; line-height: 1.55;
+}
+.note .ico { margin-top: 2px; color: var(--text-tertiary); }
+.hint-link { color: var(--text-primary); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 2px; }
+.hint-link:hover { text-decoration-color: currentColor; }
+
+/* ---------- browser sign-in steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.step { position: relative; display: flex; align-items: flex-start; gap: 12px; }
+.step:not(:last-child)::after {
+  content: ''; position: absolute; left: 11.5px; top: 30px; bottom: -12px; width: 1px;
+  background: color-mix(in srgb, var(--border-color) 85%, transparent);
+}
+.step-no {
+  width: 24px; height: 24px; flex: 0 0 24px; margin-top: -1px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--primary-active); background: var(--primary-10); border: 1px solid var(--primary-30);
+}
+.step-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.step-title { font-weight: 600; }
+.link-row { display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: 2px; }
+.link-row .input { flex: 1; min-width: 0; padding: 7px 10px; font-size: 12.5px; color: var(--text-secondary); text-overflow: ellipsis; }
+.link-row .btn { flex-shrink: 0; }
+
+/* ---------- add-account dialog (also the page CPA's OAuth login opens) ---------- */
+.add-dialog .modal { width: min(720px, 100%); }
+.add-head { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.add-head .modal-title { flex: none; }
+.login-mark { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.login-mark img { display: block; width: 100%; height: 100%; }
+.login-kicker { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 600; color: var(--text-tertiary); }
+.login-expiry { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); white-space: nowrap; }
+.add-body { display: flex; flex-direction: column; gap: 18px; }
+.add-intro { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
+.add-body .seg { align-self: flex-start; }
+.add-body .form-group, .add-body .note { margin: 0; }
+.add-body .form-grid { gap: 16px; }
+.add-body .steps + .note { margin-top: 16px; }
+.add-form { display: flex; flex-direction: column; gap: 18px; transition: opacity 150ms ease; }
+.add-form.dim { opacity: 0.6; }
+.add-dialog.finished .add-form { display: none; }
+.login-status {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-secondary); font-size: 13px; line-height: 1.55;
+}
+.login-status:empty { display: none; }
+.login-status .ico, .login-status .spinner { margin-top: 2px; flex-shrink: 0; }
+.login-status span { min-width: 0; overflow-wrap: anywhere; }
+.login-status .btn { margin: -4px -4px -4px auto; flex-shrink: 0; }
+.login-status.ok { color: var(--success-color); background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); }
+.login-status.err { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-border); }
+/* CPA's OAuth login opens …/login: the dialog alone, as the whole page. */
+html[data-mode='login'] .page { display: none; }
+html[data-mode='login'] .add-dialog .modal-overlay { background: var(--bg-secondary); animation: none; }
+
+/* ---------- switch (ToggleSwitch) ---------- */
+.switch { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.switch input { position: absolute; width: 0; height: 0; opacity: 0; }
+.switch .track {
+  position: relative; flex-shrink: 0; width: 44px; height: 24px; border-radius: 999px;
+  background: var(--border-color); transition: background-color var(--dur-hover) var(--ease-out-strong);
+}
+.switch .thumb {
+  position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: transform var(--dur-hover) var(--ease-out-strong);
+}
+.switch input:checked + .track { background: var(--primary-color); }
+.switch input:checked + .track .thumb { transform: translateX(20px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.switch input:disabled + .track { opacity: 0.5; }
+.switch-label { font-weight: 600; }
+.switch.sm { gap: 6px; }
+.switch.sm .track { width: 34px; height: 20px; }
+.switch.sm .thumb { width: 14px; height: 14px; }
+.switch.sm input:checked + .track .thumb { transform: translateX(14px); }
+.switch.sm .switch-label { font-size: 11px; color: var(--text-tertiary); }
+
+/* ---------- accounts ---------- */
+.section-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.section-title { margin: 0; font-size: 20px; font-weight: 700; }
+.count-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; padding: 1px 8px;
+  border-radius: 999px; background: var(--count-badge-bg); color: var(--count-badge-text);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.spacer { flex: 1; }
+.updated { font-family: var(--mono); font-size: 11.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.table {
+  border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+}
+.tr {
+  display: grid; align-items: center; gap: 0 16px; padding: 12px 16px;
+  grid-template-columns: minmax(210px, 1.7fr) minmax(112px, 0.9fr) repeat(3, minmax(108px, 1fr)) minmax(78px, 0.6fr) minmax(70px, 0.55fr) 184px;
+}
+.thead {
+  padding-top: 9px; padding-bottom: 9px; border-bottom: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-tertiary) 55%, transparent);
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
+}
+.thead > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thead > .c-act { text-align: right; }
+.row { position: relative; border-top: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent); transition: background-color 160ms var(--ease-out-strong); }
+.thead + .row { border-top: 0; }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: color-mix(in srgb, var(--bg-tertiary) 42%, transparent); } }
+.row.enter { animation: card-in 180ms var(--ease-out-strong) both; animation-delay: var(--d, 0s); }
+@keyframes card-in { from { opacity: 0; transform: translateY(4px); } }
+.row.off { background: color-mix(in srgb, var(--bg-tertiary) 38%, transparent); }
+.row.off > .cell:not(.c-act) { opacity: 0.6; }
+.cell { min-width: 0; }
+.c-acct { display: flex; align-items: center; gap: 10px; }
+.acct-mark { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--border-color); }
+.identity { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.name-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.acct-name {
+  margin: 0; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: -0.005em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.acct-sub { display: flex; align-items: center; gap: 5px; min-width: 0; font-family: var(--mono); font-size: 11px; line-height: 1.45; color: var(--text-tertiary); }
+.acct-sub .meta-chip { padding: 0 5px; font-size: 10px; }
+.sub-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.c-plan .plan-meta { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mq { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.mq-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mq-pct { font-size: 12px; font-weight: 650; color: var(--text-primary); }
+.mq-amt { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; color: var(--text-tertiary); }
+.mq-rel { font-family: var(--mono); font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.mq-rel.soon { color: var(--warning-text); font-weight: 600; }
+.mq .skeleton { height: 8px; }
+.na { font-family: var(--mono); font-size: 12px; color: var(--text-quaternary); }
+.c-bal { font-family: var(--mono); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-bal.has { color: var(--amber-text); }
+.c-req { font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-act { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.c-act .switch { margin: 0 2px 0 4px; }
+.row-notes { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.status-badge.sm { gap: 5px; padding: 1px 8px; font-size: 11px; }
+.status-badge.sm::before { width: 5px; height: 5px; }
+.list-empty { padding: 28px 16px; text-align: center; color: var(--text-tertiary); font-size: 13px; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; flex-shrink: 0;
+  font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid var(--border-color);
+}
+.status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-badge.success { color: var(--success-color); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+.status-badge.warning { color: var(--amber-color); border-color: var(--amber-30); background: var(--amber-10); }
+.status-badge.error { color: var(--error-color); border-color: rgba(198, 87, 70, 0.35); background: rgba(198, 87, 70, 0.08); }
+.status-badge.muted { color: var(--text-secondary); background: var(--bg-tertiary); }
+[data-theme='dark'] .status-badge.error { color: var(--warning-text); }
+
+/* plan badges (QuotaBody premium / elite) */
+.plan-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; color: var(--text-secondary); }
+.plan-label { color: var(--text-tertiary); }
+.plan-sep { width: 1px; height: 12px; background: var(--border-color); }
+.plan-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.plan-value {
+  position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; isolation: isolate;
+  padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap;
+  border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);
+}
+.plan-value.standard { background: var(--primary-10); border-color: var(--primary-30); color: var(--primary-active); }
+.plan-value.none { font-weight: 600; color: var(--text-tertiary); background: transparent; }
+.plan-value.premium {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 18%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(135deg, #fff9e3 0%, #ffe07f 52%, #e0aa14 100%);
+  border: 1px solid rgba(217, 165, 22, 0.72);
+  box-shadow: 0 1px 3px rgba(133, 92, 0, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.22) inset, 0 0 16px rgba(255, 214, 98, 0.28);
+  color: #6b4b00; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.plan-value.premium::before, .plan-value.elite::before {
+  content: ''; position: absolute; inset: -6px -9px; border-radius: inherit; filter: blur(9px);
+  opacity: 0.75; pointer-events: none; z-index: -1;
+}
+.plan-value.premium::before {
+  background: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 237, 158, 0.58) 32%, rgba(255, 215, 91, 0) 72%);
+}
+[data-theme='dark'] .plan-value.premium {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 229, 138, 0.32) 0%, rgba(255, 214, 98, 0.18) 18%, rgba(255, 214, 98, 0) 44%),
+    linear-gradient(135deg, #4f3d0b 0%, #6e5510 48%, #8f6d10 100%);
+  border-color: rgba(226, 180, 50, 0.7);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 220, 120, 0.16) inset, 0 0 18px rgba(255, 196, 44, 0.22);
+  color: #fff0a8; text-shadow: 0 0 10px rgba(255, 212, 79, 0.22);
+}
+[data-theme='dark'] .plan-value.premium::before {
+  background: radial-gradient(circle at 18% 24%, rgba(255, 229, 138, 0.42) 0%, rgba(255, 197, 66, 0.28) 34%, rgba(255, 187, 0, 0) 74%);
+  opacity: 0.8;
+}
+.plan-value.elite {
+  --jade-ink: #33402b;
+  --jade-ink-shadow: 0 1px 0 rgba(255, 255, 246, 0.7);
+  --jade-glint: rgba(255, 255, 255, 0.95);
+  --jade-sheen: rgba(255, 255, 255, 0.9);
+  --jade-sheen-soft: rgba(255, 255, 255, 0.2);
+  --jade-glow: rgba(255, 255, 246, 0.9);
+  --jade-caustic: rgba(252, 255, 238, 0.95);
+  --jade-cotton: rgba(255, 255, 250, 0.7);
+  --jade-sugar: rgba(190, 118, 50, 0.5);
+  --jade-body-hi: #fbfbf3;
+  --jade-body: #e7e8d2;
+  --jade-body-edge: #c3c6a3;
+  --jade-gold: linear-gradient(180deg, #fbeebf 0%, #e2bf63 34%, #b48a2c 62%, #8d6a1f 80%, #d6b25a 100%);
+  --jade-seat: rgba(110, 82, 24, 0.34);
+  --jade-halo: rgba(232, 204, 128, 0.42);
+  --jade-shadow: rgba(96, 74, 22, 0.3);
+  --jade-rim-glow: rgba(214, 172, 74, 0.32);
+  letter-spacing: 0.03em;
+  padding: 1px 8px;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(7% 22% at 23% 24%, var(--jade-glint) 0%, transparent 100%) padding-box,
+    radial-gradient(90% 58% at 36% 0%, var(--jade-sheen) 0%, var(--jade-sheen-soft) 46%, transparent 72%) padding-box,
+    radial-gradient(48% 100% at 50% 58%, var(--jade-glow) 0%, transparent 72%) padding-box,
+    radial-gradient(64% 46% at 50% 112%, var(--jade-caustic) 0%, transparent 80%) padding-box,
+    radial-gradient(14% 34% at 72% 36%, var(--jade-cotton) 0%, transparent 100%) padding-box,
+    radial-gradient(10% 26% at 13% 68%, var(--jade-cotton) 0%, transparent 100%) padding-box,
+    radial-gradient(40% 110% at 104% 108%, var(--jade-sugar) 0%, transparent 76%) padding-box,
+    radial-gradient(140% 170% at 50% 40%, var(--jade-body-hi) 20%, var(--jade-body) 60%, var(--jade-body-edge) 100%) padding-box,
+    var(--jade-gold) border-box;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 0.5px var(--jade-seat), inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 3px rgba(132, 130, 86, 0.22), 0 1px 3px var(--jade-shadow), 0 0 10px var(--jade-rim-glow);
+  color: var(--jade-ink); text-shadow: var(--jade-ink-shadow);
+}
+.plan-value.elite::before {
+  background: radial-gradient(circle at 40% 40%, var(--jade-halo) 0%, rgba(240, 226, 180, 0.22) 40%, rgba(240, 226, 180, 0) 74%);
+  opacity: 0.8;
+}
+.plan-value.elite::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.13' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.63 0 0 0 0 0.5 1.7 0 0 0 -0.84'/%3E%3C/filter%3E%3Crect width='100' height='30' filter='url(%23m)'/%3E%3Cpath d='M-4 23 C 20 15 44 26 66 13 S 94 5 106 8' fill='none' stroke='rgb(140 136 98)' stroke-opacity='0.28' stroke-width='0.25'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply; opacity: 0.45;
+}
+[data-theme='dark'] .plan-value.elite {
+  --jade-ink: #2e3a26;
+  --jade-ink-shadow: 0 1px 0 rgba(252, 252, 240, 0.45);
+  --jade-glint: rgba(255, 255, 255, 0.85);
+  --jade-sheen: rgba(255, 255, 255, 0.58);
+  --jade-sheen-soft: rgba(255, 255, 255, 0.1);
+  --jade-glow: rgba(248, 248, 232, 0.8);
+  --jade-caustic: rgba(246, 250, 228, 0.8);
+  --jade-cotton: rgba(252, 252, 244, 0.55);
+  --jade-sugar: rgba(178, 108, 46, 0.5);
+  --jade-body-hi: #ecebdd;
+  --jade-body: #d8d8c0;
+  --jade-body-edge: #b6b993;
+  --jade-gold: linear-gradient(180deg, #efdca0 0%, #cfa94f 34%, #9c7524 62%, #74561a 80%, #c39f4c 100%);
+  --jade-halo: rgba(236, 214, 150, 0.3);
+  --jade-shadow: rgba(0, 0, 0, 0.45);
+  --jade-rim-glow: rgba(214, 172, 74, 0.26);
+}
+@media (prefers-contrast: more) {
+  .plan-value.elite { background: linear-gradient(var(--jade-body), var(--jade-body)) padding-box, linear-gradient(#8d6a1f, #8d6a1f) border-box; text-shadow: none; }
+  .plan-value.elite::before, .plan-value.elite::after, .plan-value.premium::before { content: none; }
+}
+
+/* ---------- quota bars (QuotaMeter) ---------- */
+.quota-bar { height: 6px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.quota-bar.sm { height: 5px; }
+.quota-fill {
+  height: 100%; border-radius: inherit; transform-origin: left center;
+  transition: width 360ms var(--ease-out-strong);
+  animation: fill-in 480ms var(--ease-out-strong) both; animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes fill-in { from { transform: scaleX(0); } }
+.quota-fill.high { background: var(--viz-success); }
+.quota-fill.medium { background: var(--quota-medium-color); }
+.quota-fill.low { background: var(--viz-failure); }
+.balance {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px;
+  background: var(--amber-10); border: 1px solid var(--amber-30); color: var(--amber-text); font-size: 12px;
+}
+.balance strong { font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.skeleton {
+  display: block; height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 6%, transparent) 0%,
+    color-mix(in srgb, var(--text-primary) 12%, transparent) 50%, color-mix(in srgb, var(--text-primary) 6%, transparent) 100%);
+  background-size: 200% 100%; animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.warn {
+  display: flex; align-items: flex-start; gap: 6px; padding: 7px 9px; border-radius: 8px; font-size: 12px; line-height: 1.45;
+  color: var(--warning-text); background: var(--warning-bg); border: 1px solid var(--warning-border);
+}
+.warn .ico { margin-top: 1px; }
+.warn span { min-width: 0; overflow-wrap: anywhere; }
+.muted-note { font-size: 12px; color: var(--text-tertiary); }
+.meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; font-family: var(--mono); font-size: 11.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.meta-div { color: var(--text-quaternary); user-select: none; }
+.meta-chip {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 6px; border-radius: 999px; font-weight: 650; line-height: 1.35; white-space: nowrap;
+  color: var(--primary-active); background: var(--primary-10); border: 1px solid var(--primary-30);
+}
+.count-ok, .count-fail { color: var(--text-quaternary); font-weight: 600; }
+.count-ok.live { color: var(--viz-success); }
+.count-fail.live { color: var(--viz-failure); }
+
+/* ---------- empty state ---------- */
+.empty {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 24px; border: 1px dashed var(--border-color); border-radius: 12px; background: var(--bg-secondary);
+}
+.empty-content { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.empty-icon {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; border: 2px solid var(--border-color);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary);
+}
+.empty-title { font-weight: 700; }
+.empty-desc { margin-top: 4px; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+
+/* ---------- models: view and choose ---------- */
+.model-id { font-family: var(--mono); font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.model-meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
+.loading-line { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; }
+.mm-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mm-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mm-tools .input { flex: 1 1 200px; width: auto; min-width: 0; padding: 7px 10px; font-size: 13px; }
+.mm-count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mm-list {
+  display: flex; flex-direction: column; gap: 1px; max-height: min(46vh, 420px); overflow: auto;
+  border: 1px solid var(--border-color); border-radius: 10px; background: color-mix(in srgb, var(--border-color) 70%, transparent);
+}
+.mm-item { display: flex; align-items: center; gap: 10px; padding: 5px 8px 5px 12px; background: var(--bg-primary); transition: background-color 150ms ease; }
+.mm-item:hover { background: var(--bg-secondary); }
+.mm-check { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 4px 0; cursor: pointer; }
+.mm-check input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: var(--primary-color); cursor: pointer; }
+.mm-check input:disabled { cursor: default; }
+.mm-list.all .mm-check { cursor: default; }
+.mm-text { display: flex; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; min-width: 0; }
+.mm-item.off .model-id { color: var(--text-tertiary); font-weight: 500; }
+.mm-item.stale .model-meta { color: var(--warning-text); }
+.mm-empty { padding: 14px 12px; font-size: 13px; color: var(--text-tertiary); background: var(--bg-primary); }
+
+/* ---------- modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(0, 0, 0, 0.35); animation: fade-in 200ms ease-out;
+}
+.modal {
+  position: relative; display: flex; flex-direction: column; width: min(520px, 100%); max-height: 90vh; overflow: hidden;
+  background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow-lg);
+  animation: modal-in 260ms var(--ease-out-strong);
+}
+.modal.wide { width: min(780px, 100%); }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.96) translateY(8px); } }
+.modal-header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--border-color); }
+.modal-title { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; }
+.modal-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-secondary);
+  transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.modal-close:hover { color: var(--text-primary); background: var(--bg-tertiary); transform: scale(1.1); }
+.modal-body { padding: 24px; overflow: auto; }
+.modal-body .form-group:last-child { margin-bottom: 0; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--border-color); }
+.modal-text { margin: 0 0 12px; color: var(--text-secondary); }
+.modal-sub { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); overflow-wrap: anywhere; }
+.modal-models { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- toasts ---------- */
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.toast {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 10px; pointer-events: auto;
+  background: var(--floating-surface); border: 1px solid var(--border-color); box-shadow: var(--floating-shadow);
+  font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; animation: toast-in 220ms var(--ease-out-strong);
+}
+.toast::before { content: ''; align-self: stretch; width: 3px; border-radius: 2px; background: var(--success-color); flex-shrink: 0; }
+.toast.error::before { background: var(--error-color); }
+.toast.warning::before { background: var(--amber-color); }
+.toast.leaving { opacity: 0; transform: translateY(6px); transition: opacity 200ms ease, transform 200ms ease; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+.foot { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-tertiary); }
+.foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); text-decoration: none; }
+.foot a:hover { color: var(--text-primary); }
+
+/* ---------- segmented toggles ---------- */
+.seg.sm { padding: 2px; border-radius: 9px; }
+.seg.sm button { padding: 5px 10px; font-size: 12px; }
+.seg button[aria-pressed='true'] { background: var(--bg-secondary); color: var(--text-primary); box-shadow: var(--shadow); }
+.seg button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+
+@media (max-width: 1100px) {
+  .thead { display: none; }
+  .tr.row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; padding: 14px 16px; }
+  .row .c-acct, .row .c-act, .row .row-notes { grid-column: 1 / -1; }
+  .row .cell[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 5px;
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
+  }
+  .row .c-act { justify-content: flex-start; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent); }
+  .row .row-notes { margin-top: 0; }
+}
+@media (max-width: 768px) {
+  .page { padding: 16px 14px 28px; gap: 16px; }
+  .card { padding: 16px; }
+  .page-title { font-size: 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .input-sm { width: 100%; }
+  .link-row { flex-wrap: wrap; }
+  .link-row .input { flex-basis: 100%; }
+  .modal-overlay { padding: 16px; }
+  .modal-header { padding: 14px 16px; }
+  .modal-body { padding: 16px; }
+  .modal-footer { padding: 14px 16px; flex-direction: column-reverse; }
+  .modal-footer .btn { width: 100%; }
+  .plan-value.premium::before, .plan-value.elite::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="hero-main">
+      <div class="brand-mark" aria-hidden="true"><img src="{{LOGO}}" alt=""></div>
+      <div>
+        <div class="title-row"><h1 class="page-title">Command Code</h1><span class="pill">v{{VERSION}}</span></div>
+        <p class="page-desc" data-i18n="subtitle"></p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <div class="seg sm" role="group" id="langSeg" data-i18n-label="lang_label">
+        <button type="button" data-lang="zh-CN" aria-pressed="false" lang="zh-CN">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn-ghost" href="https://commandcode.ai/studio" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span><span data-i18n="studio"></span></a>
+      <button type="button" class="btn btn-secondary" id="refreshAll"><span data-icon="refresh"></span><span data-i18n="refresh"></span></button>
+      <button type="button" class="btn btn-primary" id="addOpen" aria-haspopup="dialog"><span data-icon="plus"></span><span data-i18n="add_account"></span></button>
+    </div>
+  </header>
+
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+
+  <section aria-labelledby="accountsTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="accountsTitle" data-i18n="accounts_title"></h2>
+      <span class="count-badge" id="accountCount">0</span>
+      <span class="spacer"></span>
+      <input id="search" class="input input-sm" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="search_ph" data-i18n-label="search_ph" hidden>
+      <span class="updated" id="updated"></span>
+    </div>
+    <div id="accounts"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Command Code · <span data-i18n="foot_plugin"></span> v{{VERSION}}</span>
+    <a id="repoLink" href="{{REPO}}" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span><span>GitHub</span></a>
+  </footer>
+</main>
+<div class="add-dialog" id="addDialog" hidden>
+  <div class="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle" aria-describedby="addIntro">
+      <div class="modal-header">
+        <div class="add-head">
+          <span class="login-mark" aria-hidden="true"><img src="{{LOGO}}" alt=""></span>
+          <div>
+            <span class="login-kicker" id="addKicker" data-i18n="login_kicker" hidden></span>
+            <div class="modal-title" id="addTitle"></div>
+          </div>
+        </div>
+        <span class="login-expiry" id="loginExpiry"></span>
+        <button type="button" class="modal-close" id="addClose" data-i18n-label="close"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal-body add-body">
+        <p class="add-intro" id="addIntro"></p>
+        <div class="add-form" id="addForm">
+        <div class="seg" role="tablist" id="addTabs">
+          <button type="button" role="tab" id="tabBrowser" data-tab="browser" aria-selected="true" aria-controls="paneBrowser" data-i18n="tab_browser"></button>
+          <button type="button" role="tab" id="tabKey" data-tab="key" aria-selected="false" aria-controls="paneKey" tabindex="-1" data-i18n="tab_key"></button>
+          <button type="button" role="tab" id="tabJson" data-tab="json" aria-selected="false" aria-controls="paneJson" tabindex="-1" data-i18n="tab_json"></button>
+        </div>
+        <div id="paneBrowser" role="tabpanel" aria-labelledby="tabBrowser">
+          <ol class="steps" id="addSteps">
+            <li class="step">
+              <span class="step-no">1</span>
+              <div class="step-body">
+                <div class="step-title" id="step1Title" data-i18n="step1_title"></div>
+                <div class="hint" data-i18n="step1_hint"></div>
+                <div class="link-row">
+                  <input id="authUrl" class="input mono" readonly aria-labelledby="step1Title">
+                  <button type="button" class="icon-button" id="copyAuthUrl" data-i18n-label="copy"><span data-icon="copy"></span></button>
+                  <button type="button" class="icon-button" id="newAuthUrl" data-i18n-label="new_link"><span data-icon="refresh"></span></button>
+                  <a class="btn btn-primary btn-sm" id="openAuth" href="https://commandcode.ai/studio/auth/cli" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span><span data-i18n="open_auth"></span></a>
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-no">2</span>
+              <div class="step-body">
+                <div class="step-title" data-i18n="step2_title"></div>
+                <div class="hint" data-i18n="step2_hint"></div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-no">3</span>
+              <div class="step-body">
+                <label class="step-title" for="browserKey" data-i18n="step3_title"></label>
+                <div class="input-wrap">
+                  <input id="browserKey" class="input mono" type="password" autocomplete="off" spellcheck="false" data-i18n-ph="step3_ph">
+                  <button type="button" class="icon-button" data-toggle="browserKey" data-i18n-label="show_key"><span data-icon="eye"></span></button>
+                </div>
+                <div class="hint"><span data-i18n="step3_hint"></span> <a class="hint-link" href="https://commandcode.ai/studio/api-keys" target="_blank" rel="noopener noreferrer" data-i18n="open_keys"></a></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="form-group" id="paneKey" role="tabpanel" aria-labelledby="tabKey" hidden>
+          <label for="apiKey" data-i18n="key_label"></label>
+          <div class="input-wrap">
+            <input id="apiKey" class="input mono" type="password" autocomplete="off" spellcheck="false" data-i18n-ph="key_ph">
+            <button type="button" class="icon-button" data-toggle="apiKey" data-i18n-label="show_key"><span data-icon="eye"></span></button>
+          </div>
+          <div class="hint"><span data-i18n="key_hint"></span> <a class="hint-link" href="https://commandcode.ai/studio/api-keys" target="_blank" rel="noopener noreferrer" data-i18n="open_keys"></a></div>
+        </div>
+        <div class="form-group" id="paneJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+          <label for="authJson" data-i18n="json_label"></label>
+          <textarea id="authJson" class="input mono" rows="4" spellcheck="false" placeholder='{ "apiKey": "…" }'></textarea>
+          <div class="hint" data-i18n="json_hint"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="label"><span data-i18n="label_label"></span><span class="opt" data-i18n="optional"></span></label>
+            <input id="label" class="input" maxlength="80" autocomplete="off" data-i18n-ph="label_ph">
+          </div>
+          <div class="form-group">
+            <label for="prefix"><span data-i18n="prefix_label"></span><span class="opt" data-i18n="optional"></span></label>
+            <input id="prefix" class="input mono" maxlength="40" autocomplete="off" spellcheck="false" data-i18n-ph="prefix_ph">
+            <div class="hint" data-i18n="prefix_hint"></div>
+          </div>
+          <div class="form-group span-2">
+            <label class="switch"><input type="checkbox" id="zdr"><span class="track"><span class="thumb"></span></span><span class="switch-label" data-i18n="zdr_label"></span></label>
+            <div class="hint" data-i18n="zdr_hint"></div>
+          </div>
+        </div>
+        </div>
+        <div class="login-status" id="addStatus" role="status" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="addCancel"></button>
+        <button type="button" class="btn btn-secondary" id="loginClose" hidden><span data-i18n="login_close"></span></button>
+        <a class="btn btn-secondary" id="loginPanel" href="./panel" hidden><span data-icon="grid"></span><span data-i18n="open_panel"></span></a>
+        <button type="button" class="btn btn-primary" id="addSubmit"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+
+  // Every string the page shows, in both languages. The page follows CPA's
+  // language and can be switched by hand (remembered until CPA's changes).
+  const I18N = {
+    'zh-CN': {
+      subtitle: '所有 Command Code 账号的套餐、额度、模型与请求情况，一览无余。',
+      lang_label: '界面语言',
+      studio: '打开 Studio',
+      refresh: '刷新',
+      add_account: '添加账号',
+      foot_plugin: 'CLIProxyAPI 插件',
+
+      tile_accounts: '账号',
+      n_usable: '{n} 可用',
+      n_disabled: '{n} 停用',
+      n_problem: '{n} 异常',
+      tile_5h: '5 小时额度',
+      tile_weekly: '每周额度',
+      tile_monthly: '月度额度',
+      tile_left: '剩余',
+      tile_left_amount: '剩余 {left} / {cap}',
+      tile_sum: '{n} 个账号合计',
+      tile_avg: '{n} 个账号平均',
+      tile_reset: '最早{rel}重置',
+      tile_nodata: '暂无数据',
+      tile_loading: '读取中…',
+      tile_balance: '额外余额',
+      tile_balance_sub: '购买与赠送额度合计',
+      tile_requests: '请求 成功 / 失败',
+      tile_rate: '成功率 {p}%',
+      tile_req_none: '还没有请求',
+
+      accounts_title: '账号',
+      col_account: '账号',
+      col_plan: '套餐',
+      col_5h: '5 小时',
+      col_weekly: '每周',
+      col_monthly: '月度',
+      col_balance: '额外余额',
+      col_requests: '请求',
+      col_actions: '操作',
+      search_ph: '搜索账号',
+      no_match: '没有匹配的账号',
+      updated: '更新于 {time}',
+      empty_title: '还没有 Command Code 账号',
+      empty_desc: '添加第一个账号后，这里会显示它的套餐、额度与请求情况。',
+      loading: '加载中…',
+      load_failed: '加载失败',
+      retry: '重试',
+
+      left: '剩余 {p}%',
+      resets_rel: '{rel}重置',
+      reset_at: '{time} 重置',
+      credits: '额度',
+      plan: '套餐',
+      no_plan: '无套餐',
+      renews: '{date} 自动续费',
+      ends: '{date} 到期，不续费',
+      until: '有效期至 {date}',
+      window_5h: '5 小时',
+      window_weekly: '每周',
+      window_monthly: '月度额度',
+      balance: '额外余额（购买 / 赠送）',
+      usage_partial: '用量读取不完整：{msg}',
+      signed_out_msg: 'Command Code 已拒绝此 API Key，请删除后重新添加。',
+      cooldown_until: '冷却中，{time} 后重试',
+      status_active: '正常',
+      status_disabled: '已停用',
+      status_signed_out: '登录失效',
+      status_cooldown: '冷却中',
+      status_error: '异常',
+      key: 'Key',
+      prefix: '前缀',
+      act_usage: '刷新用量',
+      act_models: '查看 / 管理模型',
+      act_edit: '编辑',
+      act_enable: '启用 / 停用',
+      act_delete: '删除账号',
+
+      key_needed_title: '需要管理密钥',
+      key_needed_desc: '没有找到面板保存的管理密钥（登录时未勾选记住密码）。请输入 CPA 管理密钥，它只保存在当前标签页。',
+      key_needed_short: '输入 CPA 管理密钥后即可管理 Command Code 账号。',
+      key_input_label: '管理密钥',
+      key_input_ph: 'CPA 管理密钥',
+      enter_key: '输入管理密钥',
+      continue: '继续',
+      cancel: '取消',
+      close: '关闭',
+      save: '保存',
+      delete: '删除',
+      unauthorized: '管理密钥无效或已过期',
+      network_error: '无法连接 CPA',
+
+      confirm_delete_title: '删除账号',
+      confirm_delete: '确定删除「{name}」吗？它的凭证文件会从 CPA 中移除。',
+      edit_title: '编辑账号',
+      saved: '已保存',
+      removed: '已删除',
+      enabled_ok: '已启用',
+      disabled_ok: '已停用',
+      models_title: '模型',
+      loading_models: '正在读取模型…',
+      models_empty: '没有可用模型',
+      models_nomatch: '没有匹配的模型',
+      models_fallback: '暂时读不到 Command Code 的实时模型列表，下面是内置列表。',
+      mode_label: '启用哪些模型',
+      mode_all: '全部启用（默认）',
+      mode_selected: '仅所选',
+      mode_all_hint: '账号可用的模型全部注册到 CPA，之后新上线的模型也会自动启用。',
+      mode_selected_hint: '只把勾选的模型注册到 CPA；之后新上线的模型需要手动勾选。',
+      models_filter: '筛选模型',
+      select_all: '全选',
+      select_none: '全不选',
+      models_count: '已选 {n} / {total}',
+      models_count_all: '共 {total} 个模型',
+      models_stale: '当前不可用',
+      models_pick_one: '至少勾选一个模型，或改回「全部启用」。',
+      models_saved: '已保存，CPA 会按新的选择重新注册此账号的模型',
+      copy_model: '复制模型 ID',
+      chip_models: '{n} 个模型',
+      chip_models_title: '仅启用所选模型',
+      go_note: 'Go 套餐经 /alpha/generate 调用，与官方 CLI 一致',
+      images: '图像',
+      copy: '复制',
+      copy_ok: '已复制',
+      copy_fail: '复制失败',
+
+      add_title: '添加 Command Code 账号',
+      add_desc: '用浏览器登录 Command Code，或直接粘贴 API Key / auth.json。密钥会先向 Command Code 验证，再保存为 CPA 的凭证文件。',
+      tab_browser: '浏览器登录',
+      tab_key: 'API Key',
+      tab_json: 'auth.json',
+      step1_title: '打开 Command Code 授权页',
+      step1_hint: '在新标签页登录 Command Code，选择账号或组织后点击 Approve。',
+      open_auth: '打开授权页',
+      new_link: '换一个授权链接',
+      new_link_ok: '已生成新的授权链接',
+      step2_title: '复制页面显示的 API Key',
+      step2_hint: '批准后 Studio 会显示「Copy your API key」页面，点上面的复制按钮即可（密钥只显示这一次）。Command Code 不会把密钥写进网址，所以要复制的是这个密钥，而不是地址栏。',
+      step3_title: '粘贴 API Key',
+      step3_ph: '粘贴刚才复制的 API Key',
+      step3_hint: '也可以在 Studio 的 API Keys 页面新建一个密钥粘贴到这里。',
+      open_keys: '打开 API Keys 页面',
+      finish_btn: '完成登录',
+      key_label: 'API Key',
+      key_ph: '粘贴 Command Code API Key',
+      show_key: '显示 Key',
+      hide_key: '隐藏 Key',
+      key_hint: '在 Command Code Studio 的 API Keys 页面创建。',
+      json_label: 'auth.json 内容',
+      json_hint: '用 Command Code CLI 登录后，复制 ~/.commandcode/auth.json 的完整内容粘贴到这里。',
+      label_label: '备注名',
+      optional: '可选',
+      label_ph: '默认使用账号用户名',
+      prefix_label: '模型前缀',
+      prefix_ph: '例如 cc',
+      prefix_hint: '设置后需以「前缀/模型」调用此账号，例如 cc/claude-sonnet-4-6。',
+      zdr_label: '零数据保留（ZDR）',
+      zdr_hint: '发送 x-cmd-zdr: 1，只路由到不保留提示词和回复的上游；通常更贵，没有此类上游的模型会失败（422）。',
+      add_btn: '验证并添加',
+      adding: '验证中…',
+      need_key: '请先粘贴 API Key',
+      need_json: '请先粘贴 auth.json 内容',
+      added: '已添加{name}',
+      err_key_unverified: 'Command Code 暂时无法确认密钥所属账号。未保存，请稍后重试。',
+      err_account_conflict: '另一个密钥已占用这个账号的文件名，未保存。',
+      err_pasted_url: '这是回调网址，不是 API Key。请复制 Studio 页面显示的密钥。',
+
+      login_kicker: 'CPA OAuth 登录',
+      login_title: '登录 Command Code',
+      login_desc: '在官方页面批准后复制 API Key 粘贴到这里（也可以直接粘贴已有的 API Key 或 auth.json）。密钥验证通过后由 CPA 保存为凭证文件，CPA 的 OAuth 登录窗口也会显示成功。',
+      login_cancel: '取消登录',
+      login_close: '关闭页面',
+      login_close_fail: '浏览器不允许脚本关闭这个标签页，请手动关闭。',
+      open_panel: '打开账号总览',
+      login_until: '会话有效至 {time}',
+      login_checking: '正在确认登录会话…',
+      login_pending: '按上面的步骤复制密钥并粘贴，然后点「完成登录」。',
+      login_submitting: '正在向 Command Code 验证密钥…',
+      login_saving: '已验证{name}，正在等待 CPA 保存…',
+      login_done: '登录完成，已保存{name}。可以关闭此页面回到 CPA，它的 OAuth 窗口也会显示成功。',
+      login_error: '登录没有完成：{msg}',
+      login_expired: '登录会话已失效（超时、CPA 重启或已在别处完成）。请回到 CPA 的「OAuth 登录」重新开始，或在账号总览里直接添加账号。',
+      login_cancelled: '已取消登录，密钥没有保存。',
+      login_slow: 'CPA 迟迟没有确认保存。请先到「认证文件」页面查看，不要重复提交同一个密钥。',
+      login_retry: '{msg}。请重新复制密钥后再试。',
+
+      err_invalid_request: '请求格式不正确',
+      err_missing_key: '请先粘贴 Command Code API Key 或 auth.json 内容',
+      err_bad_key_shape: '这看起来不像 API Key',
+      err_bad_auth_json: 'auth.json 不是有效的 JSON',
+      err_auth_json_no_key: 'auth.json 里没有 apiKey',
+      err_key_refused: 'Command Code 拒绝了这个密钥：{detail}',
+      err_no_api_key: '这个账号没有保存 API Key',
+      err_missing_auth_index: '缺少账号索引',
+      err_not_commandcode: '这不是 Command Code 账号',
+      err_login_expired: '登录会话已过期，请从 CPA 的「OAuth 登录」重新开始',
+      err_login_used: '这个登录会话已被使用',
+      err_login_delivered: '这个登录已交给 CPA 保存',
+      err_bad_login_state: '登录会话标识无效',
+      err_bad_model_mode: '模型启用方式无效',
+      err_bad_enabled_models: '模型列表无效',
+      err_no_models_selected: '至少选择一个模型，或改回全部启用',
+      err_rate_limited: '请求太频繁或额度已用尽，请稍后再试'
+    },
+    en: {
+      subtitle: 'Every Command Code account — plan, quota, models and requests — at a glance.',
+      lang_label: 'Language',
+      studio: 'Open Studio',
+      refresh: 'Refresh',
+      add_account: 'Add account',
+      foot_plugin: 'CLIProxyAPI plugin',
+
+      tile_accounts: 'Accounts',
+      n_usable: '{n} available',
+      n_disabled: '{n} disabled',
+      n_problem: '{n} with issues',
+      tile_5h: '5-hour quota',
+      tile_weekly: 'Weekly quota',
+      tile_monthly: 'Monthly credits',
+      tile_left: 'left',
+      tile_left_amount: '{left} of {cap} left',
+      tile_sum: 'across {n} accounts',
+      tile_avg: 'average of {n} accounts',
+      tile_reset: 'next reset {rel}',
+      tile_nodata: 'No data yet',
+      tile_loading: 'Loading…',
+      tile_balance: 'Extra balance',
+      tile_balance_sub: 'Purchased and bonus credits',
+      tile_requests: 'Requests ok / failed',
+      tile_rate: '{p}% succeeded',
+      tile_req_none: 'No requests yet',
+
+      accounts_title: 'Accounts',
+      col_account: 'Account',
+      col_plan: 'Plan',
+      col_5h: '5 hours',
+      col_weekly: 'Weekly',
+      col_monthly: 'Monthly',
+      col_balance: 'Extra',
+      col_requests: 'Requests',
+      col_actions: 'Actions',
+      search_ph: 'Search accounts',
+      no_match: 'No matching accounts',
+      updated: 'Updated {time}',
+      empty_title: 'No Command Code accounts yet',
+      empty_desc: 'Add your first account to see its plan, quota and requests here.',
+      loading: 'Loading…',
+      load_failed: 'Could not load',
+      retry: 'Retry',
+
+      left: '{p}% left',
+      resets_rel: 'resets {rel}',
+      reset_at: 'resets {time}',
+      credits: 'credits',
+      plan: 'Plan',
+      no_plan: 'No plan',
+      renews: 'Renews {date}',
+      ends: 'Ends {date}, no renewal',
+      until: 'Until {date}',
+      window_5h: '5 hours',
+      window_weekly: 'Weekly',
+      window_monthly: 'Monthly credits',
+      balance: 'Extra balance (purchased / bonus)',
+      usage_partial: 'Usage read was incomplete: {msg}',
+      signed_out_msg: 'Command Code refused this API key; delete it and add it again.',
+      cooldown_until: 'Cooling down, retrying after {time}',
+      status_active: 'Active',
+      status_disabled: 'Disabled',
+      status_signed_out: 'Signed out',
+      status_cooldown: 'Cooling down',
+      status_error: 'Error',
+      key: 'Key',
+      prefix: 'Prefix',
+      act_usage: 'Refresh usage',
+      act_models: 'View / manage models',
+      act_edit: 'Edit',
+      act_enable: 'Enable / disable',
+      act_delete: 'Delete account',
+
+      key_needed_title: 'Management key needed',
+      key_needed_desc: 'The panel did not save its management key (remember password was off). Enter the CPA management key; it is kept in this tab only.',
+      key_needed_short: 'Enter the CPA management key to manage Command Code accounts.',
+      key_input_label: 'Management key',
+      key_input_ph: 'CPA management key',
+      enter_key: 'Enter management key',
+      continue: 'Continue',
+      cancel: 'Cancel',
+      close: 'Close',
+      save: 'Save',
+      delete: 'Delete',
+      unauthorized: 'The management key is invalid or expired',
+      network_error: 'Cannot reach CPA',
+
+      confirm_delete_title: 'Delete account',
+      confirm_delete: 'Delete “{name}”? Its credential file is removed from CPA.',
+      edit_title: 'Edit account',
+      saved: 'Saved',
+      removed: 'Deleted',
+      enabled_ok: 'Enabled',
+      disabled_ok: 'Disabled',
+      models_title: 'Models',
+      loading_models: 'Loading models…',
+      models_empty: 'No models available',
+      models_nomatch: 'No matching models',
+      models_fallback: 'Command Code’s live model list is unavailable right now; this is the built-in list.',
+      mode_label: 'Which models to enable',
+      mode_all: 'All enabled (default)',
+      mode_selected: 'Only selected',
+      mode_all_hint: 'Every model this account can use is registered with CPA, including models added later.',
+      mode_selected_hint: 'Only the checked models are registered with CPA; models added later stay off until you check them.',
+      models_filter: 'Filter models',
+      select_all: 'Select all',
+      select_none: 'Select none',
+      models_count: '{n} of {total} selected',
+      models_count_all: '{total} models',
+      models_stale: 'Not available now',
+      models_pick_one: 'Check at least one model, or switch back to “All enabled”.',
+      models_saved: 'Saved; CPA re-registers this account’s models with the new choice',
+      copy_model: 'Copy model ID',
+      chip_models: '{n} models',
+      chip_models_title: 'Only the selected models are enabled',
+      go_note: 'Go plans are served through /alpha/generate, like the official CLI',
+      images: 'images',
+      copy: 'Copy',
+      copy_ok: 'Copied',
+      copy_fail: 'Copy failed',
+
+      add_title: 'Add a Command Code account',
+      add_desc: 'Sign in to Command Code in the browser, or paste an API key or auth.json. The key is checked with Command Code before it is saved as a CPA credential file.',
+      tab_browser: 'Browser sign-in',
+      tab_key: 'API key',
+      tab_json: 'auth.json',
+      step1_title: 'Open the Command Code approval page',
+      step1_hint: 'Sign in to Command Code in the new tab, pick the account or organization, then click Approve.',
+      open_auth: 'Open approval page',
+      new_link: 'New approval link',
+      new_link_ok: 'New approval link ready',
+      step2_title: 'Copy the API key it shows',
+      step2_hint: 'After you approve, Studio shows its “Copy your API key” page; use the copy button there (the key is shown only once). Command Code never puts the key in a URL, so copy the key itself, not the address bar.',
+      step3_title: 'Paste the API key',
+      step3_ph: 'Paste the API key you just copied',
+      step3_hint: 'Or create a key on Studio’s API Keys page and paste it here.',
+      open_keys: 'Open API Keys page',
+      finish_btn: 'Finish sign-in',
+      key_label: 'API key',
+      key_ph: 'Paste a Command Code API key',
+      show_key: 'Show key',
+      hide_key: 'Hide key',
+      key_hint: 'Create one on the API Keys page of Command Code Studio.',
+      json_label: 'auth.json content',
+      json_hint: 'After signing in with the Command Code CLI, paste the whole content of ~/.commandcode/auth.json here.',
+      label_label: 'Label',
+      optional: 'optional',
+      label_ph: 'Defaults to the account user name',
+      prefix_label: 'Model prefix',
+      prefix_ph: 'e.g. cc',
+      prefix_hint: 'When set, call this account as prefix/model, e.g. cc/claude-sonnet-4-6.',
+      zdr_label: 'Zero data retention (ZDR)',
+      zdr_hint: 'Sends x-cmd-zdr: 1 so requests only go to upstreams that keep no prompts or replies; usually pricier, and models without such an upstream fail (422).',
+      add_btn: 'Verify and add',
+      adding: 'Verifying…',
+      need_key: 'Paste an API key first',
+      need_json: 'Paste the auth.json content first',
+      added: 'Added{name}',
+      err_key_unverified: 'Command Code could not verify the account for this key. Nothing was saved; try again later.',
+      err_account_conflict: 'Another key already uses this account’s file name. Nothing was saved.',
+      err_pasted_url: 'That is a callback URL, not an API key. Copy the key shown on the Studio page.',
+
+      login_kicker: 'CPA OAuth sign-in',
+      login_title: 'Sign in to Command Code',
+      login_desc: 'Approve on the official page, then copy the API key and paste it here (an existing API key or auth.json works too). Once it checks out, CPA saves it as a credential file and its OAuth dialog reports success.',
+      login_cancel: 'Cancel sign-in',
+      login_close: 'Close page',
+      login_close_fail: 'The browser does not let scripts close this tab; close it yourself.',
+      open_panel: 'Open accounts overview',
+      login_until: 'Session valid until {time}',
+      login_checking: 'Checking the sign-in session…',
+      login_pending: 'Copy the key as shown above, paste it, then click “Finish sign-in”.',
+      login_submitting: 'Checking the key with Command Code…',
+      login_saving: 'Verified{name}; waiting for CPA to save it…',
+      login_done: 'Signed in and saved{name}. You can close this page and return to CPA; its OAuth dialog reports success too.',
+      login_error: 'The sign-in did not finish: {msg}',
+      login_expired: 'This sign-in session is gone (timed out, CPA restarted, or finished elsewhere). Start again from CPA’s OAuth login, or add the account from the accounts overview.',
+      login_cancelled: 'Sign-in cancelled; the key was not saved.',
+      login_slow: 'CPA has not confirmed the save yet. Check the Auth Files page before submitting the same key again.',
+      login_retry: '{msg}. Copy the key again and retry.',
+
+      err_invalid_request: 'The request is not valid',
+      err_missing_key: 'Paste a Command Code API key or the content of auth.json first',
+      err_bad_key_shape: 'That does not look like an API key',
+      err_bad_auth_json: 'auth.json is not valid JSON',
+      err_auth_json_no_key: 'auth.json has no apiKey',
+      err_key_refused: 'Command Code didn’t take this key: {detail}',
+      err_no_api_key: 'This account has no API key saved',
+      err_missing_auth_index: 'The account index is missing',
+      err_not_commandcode: 'That is not a Command Code account',
+      err_login_expired: 'This sign-in has expired; start again from CPA’s OAuth login',
+      err_login_used: 'This sign-in has already been used',
+      err_login_delivered: 'This sign-in has already been handed to CPA',
+      err_bad_login_state: 'The sign-in state is not valid',
+      err_bad_model_mode: 'Unknown model mode',
+      err_bad_enabled_models: 'The model list is not valid',
+      err_no_models_selected: 'Select at least one model, or enable all of them',
+      err_rate_limited: 'Too many requests or quota exhausted; try again later'
+    }
+  };
+  const ICONS = {
+    refresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    models: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    external: '<path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    alert: '<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
+    back: '<path d="M15 18l-6-6 6-6"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // The page's own logo (filled in by the plugin), for the account rows.
+  const MARK = '<img src="' + esc(($('link[rel="icon"]') || {}).href || '') + '" alt="">';
+  const icon = (name, size) => '<svg class="ico" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+
+  const found = location.pathname.match(/\/v0\/resource\/plugins\/([^/]+)\//);
+  const PLUGIN = found ? decodeURIComponent(found[1]) : 'commandcode';
+  const ROOT = location.pathname.split('/v0/resource/')[0] || '';
+  const MGMT = ROOT + '/v0/management';
+  const API = MGMT + '/plugins/' + encodeURIComponent(PLUGIN) + '/';
+  const SALT = 'cli-proxy-api-webui::secure-storage';
+  const SESSION_KEY = 'commandcode-panel:management-key';
+  const LANG_KEY = 'commandcode-panel:lang';
+
+  // One page, two modes. CPA's menu shows it as …/panel (accounts, with the
+  // add-account dialog); CPA's OAuth login opens …/login#state=<state>, which
+  // is that dialog alone, handing the account to CPA's sign-in.
+  const MODE = /\/login\/?$/.test(location.pathname) ? 'login' : 'panel';
+  const loginHash = MODE === 'login' ? location.hash.match(/(?:^#|&)state=([A-Za-z0-9_-]{32})(?:&|$)/) : null;
+  document.documentElement.setAttribute('data-mode', MODE);
+
+  // ---------- following the panel: theme, language, management key ----------
+
+  function parentRoot() {
+    try {
+      if (window.parent && window.parent !== window && window.parent.document) return window.parent.document.documentElement;
+    } catch (e) { /* another origin */ }
+    return null;
+  }
+  function storedState(name) {
+    try {
+      const raw = localStorage.getItem(name);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return data && typeof data === 'object' && data.state ? data.state : data;
+    } catch (e) { return null; }
+  }
+  function currentTheme() {
+    const asked = new URLSearchParams(location.search).get('theme');
+    if (asked === 'dark' || asked === 'white' || asked === 'light') return asked;
+    const pr = parentRoot();
+    if (pr) {
+      const v = pr.getAttribute('data-theme');
+      return v === 'dark' || v === 'white' ? v : 'light';
+    }
+    const st = storedState('cli-proxy-theme');
+    const th = st && st.theme;
+    if (th === 'dark' || th === 'white' || th === 'light') return th;
+    // The panel's "auto" theme resolves to dark or white.
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'white';
+  }
+  function applyTheme() {
+    const th = currentTheme();
+    if (th === 'light') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', th);
+  }
+  const normLang = (v) => (/^zh/i.test(String(v || '')) ? 'zh-CN' : 'en');
+  function followedLang() {
+    const pr = parentRoot();
+    const st = storedState('cli-proxy-language');
+    return normLang((pr && pr.getAttribute('lang')) || (st && st.language) || navigator.language || 'en');
+  }
+  function chosenLang() {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return v === 'zh-CN' || v === 'en' ? v : '';
+    } catch (e) { return ''; }
+  }
+  function currentLang() {
+    const asked = new URLSearchParams(location.search).get('lang');
+    if (asked) return normLang(asked);
+    return chosenLang() || followedLang();
+  }
+
+  let lang = currentLang();
+  const locale = () => (lang === 'zh-CN' ? 'zh-CN' : 'en-US');
+  function t(key, vars) {
+    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] == null ? '' : String(vars[k])));
+    return s;
+  }
+  // quoteName formats a name for the {name} slots: 「name」 or " name".
+  const quoteName = (name) => (!name ? '' : lang === 'zh-CN' ? '「' + name + '」' : ' ' + name);
+
+  function panelKey() {
+    try {
+      const raw = localStorage.getItem('cli-proxy-auth');
+      if (!raw) return '';
+      let text = raw;
+      if (raw.indexOf('enc::v2::') === 0 || raw.indexOf('enc::v1::') === 0) {
+        const legacy = raw.indexOf('enc::v1::') === 0;
+        const keyBytes = new TextEncoder().encode(SALT + '|' + location.host + (legacy ? '|' + navigator.userAgent : ''));
+        const bin = atob(raw.slice(9));
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+        text = new TextDecoder().decode(out);
+      }
+      const data = JSON.parse(text);
+      const st = data && data.state ? data.state : data;
+      return st && typeof st.managementKey === 'string' ? st.managementKey : '';
+    } catch (e) { return ''; }
+  }
+  let typedKey = '';
+  try { typedKey = sessionStorage.getItem(SESSION_KEY) || ''; } catch (e) { typedKey = ''; }
+  let panelKeyRefused = '';
+  function managementKey() {
+    if (typedKey) return typedKey;
+    const k = panelKey();
+    return k && k !== panelKeyRefused ? k : '';
+  }
+  function forgetKey(used) {
+    if (typedKey && used === typedKey) {
+      typedKey = '';
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
+    } else if (used) {
+      panelKeyRefused = used;
+    }
+  }
+
+  class AuthError extends Error {}
+
+  // localizeError turns the plugin's error codes into the page's language;
+  // anything without a translation keeps the server's own message.
+  function localizeError(code, raw) {
+    if (!code || !I18N.en['err_' + code]) return '';
+    const i = raw ? raw.indexOf(': ') : -1;
+    return t('err_' + code, { detail: i >= 0 ? raw.slice(i + 2) : raw });
+  }
+
+  async function request(url, opts) {
+    const o = opts || {};
+    const key = managementKey();
+    if (!key) throw new AuthError(t('unauthorized'));
+    const headers = { Authorization: 'Bearer ' + key, Accept: 'application/json' };
+    if (o.body !== undefined) headers['Content-Type'] = 'application/json';
+    let res;
+    try {
+      res = await fetch(url, {
+        method: o.method || 'GET',
+        headers,
+        body: o.body !== undefined ? JSON.stringify(o.body) : undefined,
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+    } catch (e) {
+      throw new Error(t('network_error'));
+    }
+    const text = await res.text();
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (res.status === 401) {
+      forgetKey(key);
+      throw new AuthError(t('unauthorized'));
+    }
+    if (!res.ok) {
+      let msg = '';
+      let code = '';
+      if (data && typeof data === 'object') {
+        msg = typeof data.error === 'string' ? data.error : (data.error && data.error.message) || data.message || '';
+        code = typeof data.code === 'string' ? data.code : (data.error && typeof data.error.code === 'string' ? data.error.code : '');
+      }
+      const err = new Error(localizeError(code, msg) || msg || text.slice(0, 240) || 'HTTP ' + res.status);
+      err.status = res.status;
+      err.code = code;
+      throw err;
+    }
+    return data;
+  }
+
+  // ---------- formatting ----------
+
+  const fmtInt = (n) => (Number(n) || 0).toLocaleString(locale());
+  const num = (n) => (Number(n) || 0).toLocaleString(locale(), { maximumFractionDigits: 2 });
+  const money = (n) => {
+    try { return new Intl.NumberFormat(locale(), { style: 'currency', currency: 'USD' }).format(Number(n) || 0); }
+    catch (e) { return '$' + (Number(n) || 0).toFixed(2); }
+  };
+  const amountOf = (n, unit) => (unit === 'usd' ? money(n) : num(n));
+  const fmtCtx = (n) => (n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n));
+  const clampPct = (v) => Math.max(0, Math.min(100, Number(v) || 0));
+  const levelOf = (left) => (left >= 70 ? 'high' : left >= 30 ? 'medium' : 'low');
+  function fmtPct(p) {
+    if (p > 0 && p < 1) return '<1';
+    if (p < 100 && p > 99) return '>99';
+    return String(Math.round(p));
+  }
+  function shortTime(d) {
+    return d.toLocaleString(locale(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  function dateOnly(d) {
+    return d.toLocaleDateString(locale(), { year: 'numeric', month: '2-digit', day: '2-digit' });
+  }
+  function dayMonth(d) {
+    return d.toLocaleDateString(locale(), { month: '2-digit', day: '2-digit' });
+  }
+  function relTime(d) {
+    const diff = (d.getTime() - Date.now()) / 1000;
+    const abs = Math.abs(diff);
+    let rtf;
+    try { rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }); } catch (e) { return shortTime(d); }
+    if (abs < 60) return rtf.format(Math.round(diff), 'second');
+    if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+    if (abs < 86400 * 2) return rtf.format(Math.round(diff / 3600), 'hour');
+    return rtf.format(Math.round(diff / 86400), 'day');
+  }
+  const planText = (p) => (!p || p === 'No plan' ? t('no_plan') : p);
+  function planClass(plan) {
+    const p = String(plan || '').toLowerCase();
+    if (/^(goat|max|ultra)\b/.test(p)) return 'elite';
+    if (/^(pro|teams pro)\b/.test(p)) return 'premium';
+    if (!p || p === 'no plan') return 'none';
+    return 'standard';
+  }
+  const accountName = (a) => a.label || a.email || a.user_name || a.name;
+
+  // ---------- state ----------
+
+  const state = {
+    loading: true,
+    loaded: false,
+    error: '',
+    needKey: false,
+    accounts: [],
+    usage: {},
+    updatedAt: null
+  };
+
+  const usageOf = (a) => {
+    const u = state.usage[a.auth_index];
+    return u && u.data && !u.data.signedOut ? u.data : null;
+  };
+  const planOf = (a) => {
+    const d = usageOf(a);
+    return (d && d.plan) || a.plan || 'No plan';
+  };
+  function statusOf(a) {
+    const u = state.usage[a.auth_index];
+    if (a.disabled) return ['muted', t('status_disabled')];
+    if (u && u.data && u.data.signedOut) return ['error', t('status_signed_out')];
+    if (a.next_retry_after && new Date(a.next_retry_after).getTime() > Date.now()) return ['warning', t('status_cooldown')];
+    if (a.unavailable || /error|invalid|unauthor/i.test(a.status || '')) return ['error', t('status_error')];
+    return ['success', t('status_active')];
+  }
+  function windowOf(a, key) {
+    const d = usageOf(a);
+    return d && Array.isArray(d.windows) ? d.windows.find((w) => w.key === key) || null : null;
+  }
+  function windowName(w) {
+    if (w.key === '5h') return t('window_5h');
+    if (w.key === 'weekly') return t('window_weekly');
+    if (w.key === 'monthly') return t('window_monthly');
+    return w.name || w.key || '';
+  }
+
+  // ---------- rendering ----------
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-ph]').forEach((el) => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+    $$('[data-i18n-label]').forEach((el) => {
+      const v = t(el.getAttribute('data-i18n-label'));
+      el.setAttribute('aria-label', v);
+      el.setAttribute('title', v);
+    });
+  }
+  function renderLang() {
+    $$('#langSeg [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)));
+  }
+
+  function warnHTML(msg) {
+    return '<div class="warn">' + icon('alert', 14) + '<span>' + esc(msg) + '</span></div>';
+  }
+  function barHTML(label, left, i, small) {
+    return '<div class="quota-bar' + (small ? ' sm' : '') + '" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(left) + '">' +
+      '<div class="quota-fill ' + levelOf(left) + '" style="width:' + left.toFixed(2) + '%;--i:' + (i || 0) + '"></div></div>';
+  }
+  function tile(label, valueHTML, subHTML, extraHTML) {
+    return '<div class="tile"><span class="tile-label">' + esc(label) + '</span><span class="tile-value">' + valueHTML + '</span>' +
+      (extraHTML || '') + (subHTML ? '<span class="tile-sub">' + subHTML + '</span>' : '') + '</div>';
+  }
+
+  // aggregate pools one quota window over the enabled accounts: summed when
+  // every account reports a cap in the same unit, averaged otherwise.
+  function aggregate(key) {
+    const list = [];
+    state.accounts.forEach((a) => {
+      if (a.disabled) return;
+      const w = windowOf(a, key);
+      if (w) list.push(w);
+    });
+    if (!list.length) return null;
+    const unit = list[0].unit || '';
+    const summable = list.every((w) => Number(w.limit) > 0 && (w.unit || '') === unit);
+    let left;
+    let amount = null;
+    if (summable) {
+      const cap = list.reduce((s, w) => s + Number(w.limit), 0);
+      const used = list.reduce((s, w) => s + Math.max(0, Number(w.amount) || 0), 0);
+      left = clampPct(100 * (1 - used / cap));
+      amount = { left: Math.max(0, cap - used), cap, unit };
+    } else {
+      left = list.reduce((s, w) => s + (100 - clampPct(w.used)), 0) / list.length;
+    }
+    let next = null;
+    list.forEach((w) => {
+      const d = w.resetsAt ? new Date(w.resetsAt) : null;
+      if (d && !isNaN(d.getTime()) && d.getTime() > Date.now() && (!next || d < next)) next = d;
+    });
+    return { n: list.length, left, amount, summable, next };
+  }
+  function quotaTile(key, labelKey, i) {
+    const label = t(labelKey);
+    const g = aggregate(key);
+    if (!g) {
+      const waiting = state.accounts.some((a) => !a.disabled && (!state.usage[a.auth_index] || (state.usage[a.auth_index].loading && !state.usage[a.auth_index].data)));
+      return tile(label, '<span class="na">—</span>', esc(t(waiting ? 'tile_loading' : 'tile_nodata')));
+    }
+    const subs = [];
+    if (g.amount) {
+      const cap = amountOf(g.amount.cap, g.amount.unit) + (g.amount.unit === 'usd' ? '' : ' ' + t('credits'));
+      subs.push(esc(t('tile_left_amount', { left: amountOf(g.amount.left, g.amount.unit), cap })));
+    }
+    if (g.n > 1) subs.push(esc(t(g.summable ? 'tile_sum' : 'tile_avg', { n: fmtInt(g.n) })));
+    if (g.next) subs.push('<span class="tile-reset" data-at="' + esc(g.next.toISOString()) + '">' + esc(t('tile_reset', { rel: relTime(g.next) })) + '</span>');
+    return tile(label, esc(fmtPct(g.left)) + '<small>% ' + esc(t('tile_left')) + '</small>', subs.join('<br>'), barHTML(label, g.left, i, false));
+  }
+  function renderTiles() {
+    const accts = state.accounts;
+    let usable = 0;
+    let off = 0;
+    let bad = 0;
+    let ok = 0;
+    let fail = 0;
+    let bal = 0;
+    let balKnown = false;
+    const plans = {};
+    accts.forEach((a) => {
+      if (a.disabled) off++;
+      else if (statusOf(a)[0] === 'success') usable++;
+      else bad++;
+      ok += Number(a.success) || 0;
+      fail += Number(a.failed) || 0;
+      const d = usageOf(a);
+      if (!a.disabled && d && typeof d.balanceValue === 'number') { bal += d.balanceValue; balKnown = true; }
+      if (!a.disabled) { const p = planOf(a); plans[p] = (plans[p] || 0) + 1; }
+    });
+    const parts = [];
+    if (usable) parts.push(t('n_usable', { n: fmtInt(usable) }));
+    if (bad) parts.push(t('n_problem', { n: fmtInt(bad) }));
+    if (off) parts.push(t('n_disabled', { n: fmtInt(off) }));
+    const chips = Object.keys(plans).map((p) => '<span class="plan-value ' + planClass(p) + '">' + esc(planText(p)) + (plans[p] > 1 ? ' ×' + plans[p] : '') + '</span>').join('');
+    const total = ok + fail;
+    const rate = total ? Math.round((ok / total) * 1000) / 10 : 0;
+    $('#tiles').innerHTML = [
+      tile(t('tile_accounts'), esc(fmtInt(accts.length)), esc(parts.join(' · ')), chips ? '<span class="tile-chips">' + chips + '</span>' : ''),
+      quotaTile('5h', 'tile_5h', 0),
+      quotaTile('weekly', 'tile_weekly', 1),
+      quotaTile('monthly', 'tile_monthly', 2),
+      tile(t('tile_balance'), balKnown ? esc(money(bal)) : '<span class="na">—</span>', esc(t('tile_balance_sub'))),
+      tile(t('tile_requests'),
+        '<span class="' + (ok ? 'ok' : '') + '">' + esc(fmtInt(ok)) + '</span><span class="sep">/</span><span class="' + (fail ? 'bad' : '') + '">' + esc(fmtInt(fail)) + '</span>',
+        esc(total ? t('tile_rate', { p: rate.toLocaleString(locale()) }) : t('tile_req_none')))
+    ].join('');
+  }
+
+  const COLUMNS = [['5h', 'col_5h'], ['weekly', 'col_weekly'], ['monthly', 'col_monthly']];
+  function headHTML() {
+    return '<div class="tr thead" role="row">' +
+      ['col_account', 'col_plan', 'col_5h', 'col_weekly', 'col_monthly', 'col_balance', 'col_requests'].map((k) => '<span role="columnheader">' + esc(t(k)) + '</span>').join('') +
+      '<span class="c-act" role="columnheader">' + esc(t('col_actions')) + '</span></div>';
+  }
+  function planCellHTML(a) {
+    const u = state.usage[a.auth_index];
+    const d = u && u.data && !u.data.signedOut ? u.data : null;
+    const plan = (d && d.plan) || a.plan || '';
+    const until = (d && d.until) || a.plan_until || '';
+    const renew = (d && d.renew) || a.plan_renew || '';
+    let meta = '';
+    let full = '';
+    const dt = until ? new Date(until) : null;
+    if (dt && !isNaN(dt.getTime())) {
+      const key = renew === 'auto' ? 'renews' : renew === 'off' ? 'ends' : 'until';
+      full = t(key, { date: dateOnly(dt) });
+      meta = t(key, { date: dayMonth(dt) });
+    }
+    return '<div class="cell c-plan" role="cell" data-label="' + esc(t('col_plan')) + '"><span class="plan-value ' + planClass(plan) + '">' + esc(planText(plan)) + '</span>' +
+      (meta ? '<span class="plan-meta" title="' + esc(full) + '">' + esc(meta) + '</span>' : '') + '</div>';
+  }
+  function mqHTML(a, key, labelKey, i) {
+    const wrap = (inner) => '<div class="cell" role="cell" data-label="' + esc(t(labelKey)) + '">' + inner + '</div>';
+    const na = '<span class="na">—</span>';
+    if (a.disabled) return wrap(na);
+    const u = state.usage[a.auth_index];
+    if (!u || (u.loading && !u.data)) return wrap('<div class="mq"><span class="skeleton" style="width:58px"></span><span class="skeleton" style="height:5px"></span></div>');
+    const w = windowOf(a, key);
+    if (!w) return wrap(na);
+    const left = 100 - clampPct(w.used);
+    const lim = Number(w.limit) || 0;
+    const amt = lim > 0 ? amountOf(Math.max(0, lim - (Number(w.amount) || 0)), w.unit) + ' / ' + amountOf(lim, w.unit) : '';
+    const reset = w.resetsAt ? new Date(w.resetsAt) : null;
+    const hasReset = !!reset && !isNaN(reset.getTime());
+    const diff = hasReset ? reset.getTime() - Date.now() : 0;
+    const title = [windowName(w), t('left', { p: fmtPct(left) }), amt ? amt + (w.unit === 'usd' ? '' : ' ' + t('credits')) : '',
+      hasReset ? t('reset_at', { time: shortTime(reset) }) : ''].filter(Boolean).join(' · ');
+    return wrap('<div class="mq" title="' + esc(title) + '"><div class="mq-top"><span class="mq-pct">' + esc(fmtPct(left)) + '%</span>' +
+      (amt ? '<span class="mq-amt">' + esc(amt) + '</span>' : '') + '</div>' + barHTML(windowName(w), left, i, true) +
+      (hasReset ? '<span class="mq-rel' + (diff > 0 && diff < 3600e3 ? ' soon' : '') + '" data-at="' + esc(reset.toISOString()) + '">' + esc(t('resets_rel', { rel: relTime(reset) })) + '</span>' : '') +
+      '</div>');
+  }
+  function iconButton(act, inner, label, disabled, extra) {
+    return '<button type="button" class="icon-button' + (extra ? ' ' + extra : '') + '" data-act="' + act + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"' + (disabled ? ' disabled' : '') + '>' + inner + '</button>';
+  }
+  function rowHTML(a, i, fresh) {
+    const status = statusOf(a);
+    const tone = status[0];
+    const name = accountName(a);
+    const off = !!a.disabled;
+    const u = state.usage[a.auth_index];
+    const busy = !!(u && u.loading);
+    const d = u && u.data;
+    const sub = [a.email && a.email !== name ? a.email : '', a.name].filter(Boolean).join(' · ');
+    const chips = [];
+    if (a.zdr) chips.push('<span class="meta-chip">ZDR</span>');
+    if (a.prefix) chips.push('<span class="meta-chip" title="' + esc(t('prefix')) + '">' + esc(a.prefix) + '/</span>');
+    if (a.model_mode === 'selected') chips.push('<span class="meta-chip" title="' + esc(t('chip_models_title')) + '">' + esc(t('chip_models', { n: fmtInt(a.enabled_count || 0) })) + '</span>');
+    const notes = [];
+    if (!off) {
+      if (a.next_retry_after && new Date(a.next_retry_after).getTime() > Date.now()) notes.push(warnHTML(t('cooldown_until', { time: shortTime(new Date(a.next_retry_after)) })));
+      else if (a.status_message && tone !== 'success') notes.push(warnHTML(a.status_message));
+      if (d && d.signedOut) notes.push(warnHTML(t('signed_out_msg')));
+      else if (d && d.error) notes.push(warnHTML(t('usage_partial', { msg: d.error })));
+      if (u && u.error) notes.push(warnHTML(u.error));
+    }
+    const dd = usageOf(a);
+    const bal = !off && dd && dd.balance ? '<span class="c-bal has">' + esc(money(dd.balanceValue)) + '</span>' : '<span class="na">—</span>';
+    return '<div class="tr row' + (off ? ' off' : '') + (fresh ? ' enter' : '') + '" role="row" data-index="' + esc(a.auth_index) + '" style="--d:' + (i * 30) + 'ms">' +
+      '<div class="cell c-acct" role="cell"><span class="acct-mark">' + MARK + '</span><div class="identity">' +
+      '<div class="name-line"><p class="acct-name" title="' + esc(name) + '">' + esc(name) + '</p><span class="status-badge sm ' + tone + '">' + esc(status[1]) + '</span></div>' +
+      '<div class="acct-sub">' + chips.join('') + '<span class="sub-text" title="' + esc(sub) + '">' + esc(sub) + '</span></div></div></div>' +
+      planCellHTML(a) +
+      COLUMNS.map((c, k) => mqHTML(a, c[0], c[1], k)).join('') +
+      '<div class="cell" role="cell" data-label="' + esc(t('col_balance')) + '">' + bal + '</div>' +
+      '<div class="cell c-req" role="cell" data-label="' + esc(t('col_requests')) + '"><span class="count-ok' + (a.success ? ' live' : '') + '">✓ ' + esc(fmtInt(a.success)) + '</span> ' +
+      '<span class="count-fail' + (a.failed ? ' live' : '') + '">✕ ' + esc(fmtInt(a.failed)) + '</span></div>' +
+      '<div class="cell c-act" role="cell">' +
+      iconButton('usage', busy ? '<span class="spinner"></span>' : icon('refresh', 15), t('act_usage'), off || busy) +
+      iconButton('models', icon('models', 15), t('act_models'), false) +
+      iconButton('edit', icon('edit', 15), t('act_edit'), false) +
+      '<label class="switch sm" title="' + esc(t('act_enable')) + '"><input type="checkbox" data-act="enable" aria-label="' + esc(t('act_enable')) + '"' + (off ? '' : ' checked') + '><span class="track"><span class="thumb"></span></span></label>' +
+      iconButton('delete', icon('trash', 15), t('act_delete'), false, 'danger') +
+      '</div>' +
+      (notes.length ? '<div class="row-notes">' + notes.join('') + '</div>' : '') +
+      '</div>';
+  }
+  function emptyHTML(iconName, title, desc, action) {
+    return '<div class="empty"><div class="empty-content"><span class="empty-icon">' + icon(iconName, 20) + '</span><div><div class="empty-title">' + esc(title) + '</div>' +
+      (desc ? '<div class="empty-desc">' + esc(desc) + '</div>' : '') + '</div></div>' + (action || '') + '</div>';
+  }
+  function sortedAccounts() {
+    return state.accounts.filter((a) => !a.disabled).concat(state.accounts.filter((a) => a.disabled));
+  }
+  function renderAccounts(fresh) {
+    const root = $('#accounts');
+    const total = state.accounts.length;
+    $('#accountCount').textContent = fmtInt(total);
+    $('#updated').textContent = state.updatedAt ? t('updated', { time: state.updatedAt.toLocaleTimeString(locale(), { hour12: false }) }) : '';
+    const search = $('#search');
+    search.hidden = total < 6;
+    if (state.needKey) {
+      root.innerHTML = emptyHTML('lock', t('key_needed_title'), t('key_needed_short'), '<button type="button" class="btn btn-primary" data-act="enter-key">' + esc(t('enter_key')) + '</button>');
+      return;
+    }
+    if (state.error && !total) {
+      root.innerHTML = emptyHTML('alert', t('load_failed'), state.error, '<button type="button" class="btn btn-secondary" data-act="retry">' + esc(t('retry')) + '</button>');
+      return;
+    }
+    if (state.loading && !state.loaded) {
+      root.innerHTML = '<div class="empty"><span class="loading-line"><span class="spinner"></span>' + esc(t('loading')) + '</span></div>';
+      return;
+    }
+    if (!total) {
+      root.innerHTML = emptyHTML('userPlus', t('empty_title'), t('empty_desc'), '<button type="button" class="btn btn-primary" data-act="add">' + icon('plus') + '<span>' + esc(t('add_account')) + '</span></button>');
+      return;
+    }
+    const q = search.hidden ? '' : search.value.trim().toLowerCase();
+    const list = sortedAccounts().filter((a) => !q || [accountName(a), a.email, a.name, a.user_name, a.prefix, planOf(a)].join(' ').toLowerCase().indexOf(q) >= 0);
+    root.innerHTML = '<div class="table" role="table" aria-labelledby="accountsTitle">' + headHTML() +
+      (list.length ? list.map((a, i) => rowHTML(a, i, fresh)).join('') : '<div class="list-empty">' + esc(t('no_match')) + '</div>') + '</div>';
+  }
+  function updateRow(index) {
+    const a = state.accounts.find((x) => x.auth_index === index);
+    const el = $$('#accounts .row').find((x) => x.getAttribute('data-index') === index);
+    if (!a || !el) return;
+    const holder = document.createElement('div');
+    holder.innerHTML = rowHTML(a, 0, false);
+    el.replaceWith(holder.firstElementChild);
+  }
+  function modelMeta(m) {
+    const meta = [];
+    if (m.context) meta.push(fmtCtx(m.context));
+    if (m.images) meta.push(t('images'));
+    if (Array.isArray(m.endpoints) && m.endpoints.indexOf('chat') < 0 && m.endpoints.indexOf('messages') >= 0) meta.push('messages');
+    return meta.join(' · ');
+  }
+  function render(fresh) {
+    applyI18n();
+    renderLang();
+    if (MODE === 'panel') {
+      renderTiles();
+      renderAccounts(fresh);
+    }
+    renderAdd();
+  }
+
+  // ---------- toasts, modal, clipboard, navigation ----------
+
+  function toast(msg, tone) {
+    const el = document.createElement('div');
+    el.className = 'toast ' + (tone || 'success');
+    el.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+    const span = document.createElement('span');
+    span.textContent = msg;
+    el.appendChild(span);
+    $('#toasts').appendChild(el);
+    setTimeout(() => {
+      el.classList.add('leaving');
+      setTimeout(() => el.remove(), 220);
+    }, tone === 'error' ? 6000 : 2800);
+  }
+  function failed(e) {
+    if (e instanceof AuthError) { needKey(); return; }
+    toast((e && e.message) || String(e), 'error');
+  }
+
+  let modalDone = null;
+  let modalCollect = null;
+  let modalLocal = null;
+  let modalReturn = null;
+  let modalSeq = 0;
+  function openModal(title, bodyHTML, buttons, collect, wide) {
+    closeModal(null);
+    const root = $('#modal');
+    root.innerHTML = '<div class="modal-overlay"><div class="modal' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true" aria-labelledby="modalTitle">' +
+      '<div class="modal-header"><div class="modal-title" id="modalTitle">' + esc(title) + '</div>' +
+      '<button type="button" class="modal-close" data-close="1" aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
+      '<div class="modal-body">' + bodyHTML + '</div>' +
+      // A "local" button is handled by the dialog's own code instead of closing it.
+      '<div class="modal-footer">' + buttons.map((b) => '<button type="button" class="btn ' + (b.cls || 'btn-secondary') + '" ' + (b.local ? 'data-modal-local' : 'data-modal-act') + '="' + esc(b.id) + '">' + esc(b.label) + '</button>').join('') + '</div>' +
+      '</div></div>';
+    modalReturn = document.activeElement;
+    root.hidden = false;
+    syncInert();
+    modalCollect = collect || null;
+    modalSeq++;
+    return new Promise((resolve) => {
+      modalDone = resolve;
+      const first = root.querySelector('.modal-body input:not([type=checkbox]), .modal-body textarea') || root.querySelector('.modal-footer .btn-primary, .modal-footer .btn-danger, .modal-footer .btn');
+      if (first) first.focus();
+    });
+  }
+  function closeModal(value) {
+    const root = $('#modal');
+    if (!root.hidden) {
+      root.hidden = true;
+      root.innerHTML = '';
+      syncInert();
+      if (modalReturn && typeof modalReturn.focus === 'function') { try { modalReturn.focus(); } catch (e) { /* gone */ } }
+    }
+    modalCollect = null;
+    modalLocal = null;
+    if (modalDone) {
+      const done = modalDone;
+      modalDone = null;
+      done(value);
+    }
+  }
+  function finishModal(id) {
+    const values = modalCollect && id !== 'cancel' && id !== 'close' ? modalCollect($('#modal')) : {};
+    closeModal({ id, values });
+  }
+
+  async function copy(text) {
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(text);
+      toast(t('copy_ok'));
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+      toast(ok ? t('copy_ok') : t('copy_fail'), ok ? 'success' : 'error');
+    }
+  }
+
+  // The page behind a dialog takes no clicks or focus; the add-account dialog
+  // likewise while a smaller dialog (management key, confirmations) is on top.
+  function syncInert() {
+    const modal = !$('#modal').hidden;
+    $('.page').inert = modal || MODE === 'login' || addOpen;
+    $('#addDialog').inert = modal;
+  }
+  function setLang(next) {
+    if (next !== 'zh-CN' && next !== 'en') return;
+    try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* private mode */ }
+    if (next === lang) { renderLang(); return; }
+    lang = next;
+    render(false);
+  }
+
+  // ---------- data ----------
+
+  let loadingState = false;
+  async function loadState(opts) {
+    const o = opts || {};
+    if (loadingState) return;
+    loadingState = true;
+    const firstLoad = !state.loaded;
+    if (!o.silent) { state.loading = true; renderAccounts(false); }
+    const spin = $('#refreshAll .ico');
+    if (spin) spin.classList.add('spinning');
+    try {
+      const data = await request(API + 'state');
+      state.accounts = (data && Array.isArray(data.accounts)) ? data.accounts : [];
+      const known = {};
+      state.accounts.forEach((a) => { known[a.auth_index] = true; });
+      Object.keys(state.usage).forEach((k) => { if (!known[k]) delete state.usage[k]; });
+      state.error = '';
+      state.needKey = false;
+      state.loaded = true;
+      state.updatedAt = new Date();
+    } catch (e) {
+      if (e instanceof AuthError) state.needKey = true;
+      else state.error = (e && e.message) || String(e);
+    }
+    state.loading = false;
+    loadingState = false;
+    const ico = $('#refreshAll .ico');
+    if (ico) ico.classList.remove('spinning');
+    render(firstLoad || o.fresh);
+    if (state.needKey) { askKey(); return; }
+    if (state.error && !state.accounts.length) return;
+    if (!o.skipUsage) loadAllUsage();
+  }
+
+  async function loadUsage(a) {
+    const index = a.auth_index;
+    const prev = state.usage[index] || {};
+    state.usage[index] = { loading: true, data: prev.data, error: '' };
+    updateRow(index);
+    try {
+      const data = await request(API + 'usage?auth_index=' + encodeURIComponent(index));
+      state.usage[index] = { loading: false, data, error: '' };
+    } catch (e) {
+      if (e instanceof AuthError) { state.usage[index] = { loading: false, data: prev.data }; needKey(); return; }
+      state.usage[index] = { loading: false, data: prev.data, error: (e && e.message) || String(e) };
+    }
+    updateRow(index);
+    renderTiles();
+  }
+  async function loadAllUsage() {
+    const list = state.accounts.filter((a) => !a.disabled);
+    let next = 0;
+    const worker = async () => {
+      while (next < list.length) {
+        const a = list[next++];
+        await loadUsage(a);
+        if (state.needKey) return;
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+  }
+
+  // ---------- actions ----------
+
+  let asking = false;
+  function needKey() {
+    state.needKey = true;
+    if (MODE === 'panel') renderAccounts(false);
+    askKey();
+  }
+  async function askKey() {
+    if (asking) return;
+    asking = true;
+    const r = await openModal(t('key_needed_title'),
+      '<p class="modal-text">' + esc(t('key_needed_desc')) + '</p>' +
+      '<div class="form-group"><label for="mkey">' + esc(t('key_input_label')) + '</label>' +
+      '<input id="mkey" class="input mono" type="password" autocomplete="off" spellcheck="false" placeholder="' + esc(t('key_input_ph')) + '"></div>',
+      [{ id: 'cancel', label: t('cancel') }, { id: 'ok', label: t('continue'), cls: 'btn-primary' }],
+      (root) => ({ key: $('#mkey', root).value.trim() }));
+    asking = false;
+    if (r && r.id === 'ok' && r.values.key) {
+      typedKey = r.values.key;
+      try { sessionStorage.setItem(SESSION_KEY, typedKey); } catch (e) { /* private mode */ }
+      state.needKey = false;
+      if (MODE === 'panel') loadState({ fresh: true });
+      if (login && (login.phase === 'checking' || login.phase === 'pending')) loginInspect();
+      else if (login && login.phase === 'saving' && !login.timer) pollCPA();
+    } else if (login && login.phase === 'checking') {
+      // Without the management key the sign-in can't be looked up; reloading
+      // the page asks again.
+      login.phase = 'error';
+      login.msg = t('unauthorized');
+      renderAdd();
+    }
+  }
+
+  // ---------- add-account dialog ----------
+  // The panel opens it over the account list; …/login (CPA's OAuth login) is
+  // the same dialog on its own, handing the account to CPA's sign-in instead.
+
+  let tab = 'browser';
+  let addOpen = false;
+  let adding = false;
+  let addMsg = '';
+  let addReturn = null;
+  let addDown = null;
+  function setTab(next) {
+    tab = next;
+    addMsg = '';
+    $$('#addTabs [data-tab]').forEach((b) => {
+      const on = b.getAttribute('data-tab') === next;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('#paneBrowser').hidden = next !== 'browser';
+    $('#paneKey').hidden = next !== 'key';
+    $('#paneJson').hidden = next !== 'json';
+    renderAdd();
+  }
+  const keyInput = () => (tab === 'json' ? $('#authJson') : tab === 'key' ? $('#apiKey') : $('#browserKey'));
+
+  // The approval link has the official CLI's shape — a 127.0.0.1 callback and
+  // a 24-byte base64url state — but its port is one every browser refuses to
+  // connect to (the Fetch standard's "bad ports") and there is no
+  // mode=redirect. Studio's hand-over therefore fails at once and it shows its
+  // "Copy your API key" page instead: the key reaches whoever is at the
+  // browser, wherever CPA runs, and no local program ever receives it.
+  // Command Code never puts the key in a URL, so the address bar can't carry it.
+  const STUDIO_AUTH = 'https://commandcode.ai/studio/auth/cli';
+  const REFUSED_PORTS = [2049, 4045, 6000, 6665, 6666, 6667, 6668, 6669];
+  function randomToken(n) {
+    const bytes = new Uint8Array(n);
+    crypto.getRandomValues(bytes);
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function newAuthLink() {
+    const pick = new Uint32Array(1);
+    crypto.getRandomValues(pick);
+    const port = REFUSED_PORTS[pick[0] % REFUSED_PORTS.length];
+    const url = STUDIO_AUTH + '?callback=' + encodeURIComponent('http://127.0.0.1:' + port + '/callback') + '&state=' + randomToken(24);
+    $('#authUrl').value = url;
+    $('#openAuth').href = url;
+  }
+  function setBusy(btn, busy, label) {
+    if (busy) {
+      btn.setAttribute('data-html', btn.innerHTML);
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>' + esc(label || '') + '</span>';
+    } else {
+      btn.disabled = false;
+      const html = btn.getAttribute('data-html');
+      if (html != null) { btn.innerHTML = html; btn.removeAttribute('data-html'); }
+      applyI18n();
+    }
+  }
+
+  function renderAdd() {
+    const isLogin = MODE === 'login';
+    const dlg = $('#addDialog');
+    dlg.hidden = !isLogin && !addOpen;
+    if (dlg.hidden) return;
+    const phase = isLogin ? (login ? login.phase : 'expired') : (adding ? 'submitting' : 'pending');
+    const active = ['checking', 'pending', 'submitting', 'saving'].indexOf(phase) >= 0;
+    const editable = phase === 'pending';
+    $('#addKicker').hidden = !isLogin;
+    $('#addTitle').textContent = t(isLogin ? 'login_title' : 'add_title');
+    $('#addIntro').textContent = t(isLogin ? 'login_desc' : 'add_desc');
+    $('#addClose').hidden = isLogin;
+    $('#addClose').disabled = !isLogin && adding;
+    $('#loginExpiry').textContent = isLogin && active && login && login.expires ? t('login_until', { time: shortTime(login.expires) }) : '';
+    dlg.classList.toggle('finished', !active);
+    $('#addForm').classList.toggle('dim', !editable);
+    $$('#addTabs button, #browserKey, #apiKey, #authJson, #label, #prefix, #zdr, #newAuthUrl').forEach((el) => { el.disabled = !editable; });
+    const cancel = $('#addCancel');
+    cancel.textContent = t(isLogin ? 'login_cancel' : 'cancel');
+    cancel.hidden = isLogin && phase !== 'checking' && phase !== 'pending';
+    if (!isLogin) cancel.disabled = adding;
+    $('#loginClose').hidden = active;
+    $('#loginPanel').hidden = active;
+    const submit = $('#addSubmit');
+    submit.hidden = !active;
+    submit.disabled = !editable;
+    submit.innerHTML = phase === 'submitting'
+      ? '<span class="spinner"></span><span>' + esc(t('adding')) + '</span>'
+      : '<span>' + esc(t(isLogin || tab === 'browser' ? 'finish_btn' : 'add_btn')) + '</span>';
+    renderAddStatus(phase);
+  }
+  function renderAddStatus(phase) {
+    let tone = 'err';
+    let ico = 'alert';
+    let text = '';
+    if (MODE !== 'login') {
+      text = addMsg;
+    } else {
+      switch (phase) {
+        case 'checking': ico = 'spin'; tone = ''; text = t('login_checking'); break;
+        case 'pending':
+          if (login.msg) text = t('login_retry', { msg: login.msg.replace(/[.。]\s*$/, '') });
+          else { ico = 'info'; tone = ''; text = t('login_pending'); }
+          break;
+        case 'submitting': ico = 'spin'; tone = ''; text = t('login_submitting'); break;
+        case 'saving':
+          if (login.slow) text = t('login_slow');
+          else { ico = 'spin'; tone = ''; text = t('login_saving', { name: quoteName(login.name) }); }
+          break;
+        case 'done': ico = 'check'; tone = 'ok'; text = t('login_done', { name: quoteName(login.name) }); break;
+        case 'expired': text = t('login_expired'); break;
+        case 'cancelled': ico = 'info'; tone = ''; text = t('login_cancelled'); break;
+        default: text = t('login_error', { msg: (login && login.msg) || t('network_error') });
+      }
+    }
+    const st = $('#addStatus');
+    st.className = 'login-status' + (text && tone ? ' ' + tone : '');
+    st.innerHTML = text ? (ico === 'spin' ? '<span class="spinner"></span>' : icon(ico)) + '<span>' + esc(text) + '</span>' : '';
+  }
+  function focusAdd() {
+    const el = tab === 'browser' ? $('#openAuth') : keyInput();
+    try { el.focus({ preventScroll: true }); } catch (e) { /* not focusable yet */ }
+  }
+  function openAdd(from) {
+    if (MODE !== 'panel') return;
+    if (!addOpen) {
+      addOpen = true;
+      addReturn = from || document.activeElement;
+      renderAdd();
+      syncInert();
+    }
+    focusAdd();
+  }
+  function closeAdd() {
+    if (!addOpen || adding) return;
+    addOpen = false;
+    resetAdd();
+    setTab('browser');
+    syncInert();
+    const back = addReturn && addReturn.isConnected ? addReturn : $('#addOpen');
+    addReturn = null;
+    try { back.focus({ preventScroll: true }); } catch (e) { /* gone */ }
+  }
+  // After a key was used: forget what was typed and start a fresh approval link.
+  function resetAdd() {
+    ['#apiKey', '#browserKey', '#authJson', '#label', '#prefix'].forEach((sel) => { $(sel).value = ''; });
+    $('#zdr').checked = false;
+    $$('#addDialog [data-toggle]').forEach((btn) => {
+      const input = document.getElementById(btn.getAttribute('data-toggle'));
+      if (input && input.type === 'text') btn.click();
+    });
+    newAuthLink();
+  }
+  function addBody() {
+    const body = { label: $('#label').value.trim(), prefix: $('#prefix').value.trim() };
+    // A new account defaults to ZDR off, but re-adding a key must not turn
+    // off an existing privacy setting. Explicitly turning it off is an edit.
+    if ($('#zdr').checked) body.zdr = true;
+    if (tab === 'json') body.auth_json = $('#authJson').value.trim();
+    else body.api_key = keyInput().value.trim();
+    if (body.api_key || body.auth_json) return body;
+    toast(t(tab === 'json' ? 'need_json' : 'need_key'), 'error');
+    keyInput().focus();
+    return null;
+  }
+  async function addSubmit() {
+    if (MODE === 'login') { loginSubmit(); return; }
+    if (adding) return;
+    const body = addBody();
+    if (!body) return;
+    adding = true;
+    addMsg = '';
+    renderAdd();
+    try {
+      const r = await request(API + 'accounts', { method: 'POST', body });
+      toast(t('added', { name: quoteName((r && (r.label || r.email || r.name)) || '') }));
+      adding = false;
+      closeAdd();
+      loadState({ silent: true, fresh: true });
+    } catch (e) {
+      adding = false;
+      if (e instanceof AuthError) { renderAdd(); needKey(); return; }
+      addMsg = (e && e.message) || String(e);
+      renderAdd();
+      try { keyInput().focus(); } catch (e2) { /* hidden */ }
+    }
+  }
+
+  async function setEnabled(a, on, input) {
+    input.disabled = true;
+    try {
+      await request(MGMT + '/auth-files/status', { method: 'PATCH', body: { name: a.name, disabled: !on } });
+      toast(on ? t('enabled_ok') : t('disabled_ok'));
+      if (!on) delete state.usage[a.auth_index];
+      await loadState({ silent: true });
+    } catch (e) {
+      input.checked = !on;
+      input.disabled = false;
+      failed(e);
+    }
+  }
+  async function editAccount(a) {
+    const r = await openModal(t('edit_title'),
+      '<p class="modal-sub" style="margin-bottom:16px">' + esc(accountName(a)) + ' · ' + esc(a.name) + '</p>' +
+      '<div class="form-group"><label for="eLabel">' + esc(t('label_label')) + '</label>' +
+      '<input id="eLabel" class="input" maxlength="80" autocomplete="off" value="' + esc(a.label || '') + '" placeholder="' + esc(t('label_ph')) + '"></div>' +
+      '<div class="form-group"><label for="ePrefix">' + esc(t('prefix_label')) + '</label>' +
+      '<input id="ePrefix" class="input mono" maxlength="40" autocomplete="off" spellcheck="false" value="' + esc(a.prefix || '') + '" placeholder="' + esc(t('prefix_ph')) + '">' +
+      '<div class="hint">' + esc(t('prefix_hint')) + '</div></div>' +
+      '<div class="form-group"><label class="switch"><input type="checkbox" id="eZdr"' + (a.zdr ? ' checked' : '') + '><span class="track"><span class="thumb"></span></span>' +
+      '<span class="switch-label">' + esc(t('zdr_label')) + '</span></label><div class="hint">' + esc(t('zdr_hint')) + '</div></div>',
+      [{ id: 'cancel', label: t('cancel') }, { id: 'ok', label: t('save'), cls: 'btn-primary' }],
+      (root) => ({ label: $('#eLabel', root).value.trim(), prefix: $('#ePrefix', root).value.trim(), zdr: $('#eZdr', root).checked }));
+    if (!r || r.id !== 'ok') return;
+    try {
+      await request(API + 'account', { method: 'POST', body: { auth_index: a.auth_index, label: r.values.label, prefix: r.values.prefix, zdr: r.values.zdr } });
+      toast(t('saved'));
+      await loadState({ silent: true, skipUsage: true });
+    } catch (e) { failed(e); }
+  }
+  async function removeAccount(a) {
+    const r = await openModal(t('confirm_delete_title'),
+      '<p class="modal-text">' + esc(t('confirm_delete', { name: accountName(a) })) + '</p><p class="modal-sub">' + esc(a.name) + '</p>',
+      [{ id: 'cancel', label: t('cancel') }, { id: 'ok', label: t('delete'), cls: 'btn-danger' }]);
+    if (!r || r.id !== 'ok') return;
+    try {
+      await request(MGMT + '/auth-files?name=' + encodeURIComponent(a.name), { method: 'DELETE' });
+      toast(t('removed'));
+      delete state.usage[a.auth_index];
+      await loadState({ silent: true, skipUsage: true });
+    } catch (e) { failed(e); }
+  }
+  // ---------- models: view and choose ----------
+  // The models button lists what the account can use and chooses what CPA
+  // registers for it: all of them (the default, later additions included) or
+  // only the checked ones.
+
+  async function showModels(a) {
+    const shown = openModal(t('models_title'), '<span class="loading-line"><span class="spinner"></span>' + esc(t('loading_models')) + '</span>',
+      [{ id: 'cancel', label: t('close') }, { id: 'save', label: t('save'), cls: 'btn-primary', local: true }], null, true);
+    const seq = modalSeq;
+    const alive = () => modalSeq === seq && !$('#modal').hidden;
+    $('#modal [data-modal-local="save"]').disabled = true;
+    try {
+      const data = await request(API + 'models?auth_index=' + encodeURIComponent(a.auth_index));
+      if (alive()) modelPicker(a, data || {}, alive);
+    } catch (e) {
+      if (!alive()) return;
+      if (e instanceof AuthError) { closeModal(null); needKey(); return; }
+      $('#modal .modal-body').innerHTML = warnHTML((e && e.message) || String(e));
+    }
+    await shown;
+  }
+
+  function modelPicker(a, data, alive) {
+    const models = Array.isArray(data.models) ? data.models.filter((m) => m && m.id) : [];
+    const ids = models.map((m) => m.id);
+    const known = new Set(ids);
+    const prefix = a.prefix ? a.prefix + '/' : '';
+    const enabled = Array.isArray(data.enabled) ? data.enabled.filter((x) => typeof x === 'string' && x) : [];
+    const stale = enabled.filter((id) => !known.has(id));
+    const pick = { mode: data.mode === 'selected' ? 'selected' : 'all', chosen: new Set(enabled), filter: '', saving: false };
+    const keyOf = () => Array.from(pick.chosen).sort().join('\n');
+    const start = { mode: pick.mode, key: keyOf() };
+    const body = $('#modal .modal-body');
+    body.innerHTML = '<div class="modal-models">' +
+      '<div class="plan-line"><span class="plan-label">' + esc(accountName(a)) + '</span>' +
+      '<span class="plan-value ' + planClass(data.plan) + '">' + esc(planText(data.plan)) + '</span>' +
+      '<span class="count-badge">' + esc(fmtInt(ids.length)) + '</span></div>' +
+      (data.fallback ? '<div class="muted-note">' + esc(t('models_fallback')) + '</div>' : '') +
+      (data.go ? '<div class="muted-note">' + esc(t('go_note')) + '</div>' : '') +
+      '<div class="mm-mode"><div class="seg sm" role="group" id="mmMode" aria-label="' + esc(t('mode_label')) + '">' +
+      '<button type="button" data-mode="all">' + esc(t('mode_all')) + '</button>' +
+      '<button type="button" data-mode="selected">' + esc(t('mode_selected')) + '</button></div>' +
+      '<div class="hint" id="mmHint"></div></div>' +
+      '<div class="mm-tools"><input id="mmFilter" class="input" type="search" autocomplete="off" spellcheck="false" data-no-enter placeholder="' + esc(t('models_filter')) + '" aria-label="' + esc(t('models_filter')) + '">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="mmAll">' + esc(t('select_all')) + '</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="mmNone">' + esc(t('select_none')) + '</button>' +
+      '<span class="mm-count" id="mmCount" aria-live="polite"></span></div>' +
+      '<div class="mm-list" id="mmList"></div><div id="mmWarn"></div></div>';
+
+    const row = (id, m) => {
+      const on = pick.mode === 'all' || pick.chosen.has(id);
+      const meta = m ? modelMeta(m) : t('models_stale');
+      const title = m && m.name && m.name !== m.id ? m.name : '';
+      return '<div class="mm-item' + (on ? '' : ' off') + (m ? '' : ' stale') + '">' +
+        '<label class="mm-check"' + (title ? ' title="' + esc(title) + '"' : '') + '>' +
+        '<input type="checkbox" data-model="' + esc(id) + '"' + (on ? ' checked' : '') + (pick.mode === 'all' ? ' disabled' : '') + '>' +
+        '<span class="mm-text"><span class="model-id">' + esc(prefix + id) + '</span>' + (meta ? '<span class="model-meta">' + esc(meta) + '</span>' : '') + '</span></label>' +
+        (m ? '<button type="button" class="icon-button" data-copy="' + esc(prefix + id) + '" title="' + esc(t('copy_model')) + '" aria-label="' + esc(t('copy_model')) + '">' + icon('copy', 14) + '</button>' : '') +
+        '</div>';
+    };
+    const renderList = () => {
+      const f = pick.filter.trim().toLowerCase();
+      const hit = (id, m) => !f || (prefix + id).toLowerCase().indexOf(f) >= 0 || !!(m && m.name && String(m.name).toLowerCase().indexOf(f) >= 0);
+      const rows = models.filter((m) => hit(m.id, m)).map((m) => row(m.id, m));
+      // A chosen model that is gone now stays listed (and chosen) until unticked.
+      if (pick.mode === 'selected') stale.forEach((id) => { if (hit(id, null)) rows.push(row(id, null)); });
+      const list = $('#mmList', body);
+      list.classList.toggle('all', pick.mode === 'all');
+      list.innerHTML = rows.length ? rows.join('') : '<div class="mm-empty">' + esc(t(ids.length ? 'models_nomatch' : 'models_empty')) + '</div>';
+    };
+    const update = () => {
+      const all = pick.mode === 'all';
+      $$('#mmMode [data-mode]', body).forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === pick.mode));
+        b.disabled = pick.saving;
+      });
+      $('#mmHint', body).textContent = t(all ? 'mode_all_hint' : 'mode_selected_hint');
+      $('#mmAll', body).hidden = all;
+      $('#mmNone', body).hidden = all;
+      const n = ids.filter((id) => pick.chosen.has(id)).length;
+      $('#mmCount', body).textContent = all ? t('models_count_all', { total: fmtInt(ids.length) }) : t('models_count', { n: fmtInt(n), total: fmtInt(ids.length) });
+      const dirty = pick.mode !== start.mode || (!all && keyOf() !== start.key);
+      $('#mmWarn', body).innerHTML = all || n ? '' : warnHTML(t('models_pick_one'));
+      const save = $('#modal [data-modal-local="save"]');
+      if (save && !pick.saving) save.disabled = !dirty || (!all && !n);
+      const cancel = $('#modal [data-modal-act="cancel"]');
+      if (cancel) cancel.textContent = t(dirty ? 'cancel' : 'close');
+    };
+    $('#mmMode', body).addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-mode]');
+      if (!b || pick.saving) return;
+      const next = b.getAttribute('data-mode');
+      if (next === pick.mode) return;
+      // Going selective starts from what is on now — everything — unless an
+      // earlier choice is there to come back to.
+      if (next === 'selected' && !ids.some((id) => pick.chosen.has(id))) ids.forEach((id) => pick.chosen.add(id));
+      pick.mode = next;
+      renderList();
+      update();
+    });
+    $('#mmFilter', body).addEventListener('input', (ev) => { pick.filter = ev.target.value; renderList(); });
+    $('#mmList', body).addEventListener('change', (ev) => {
+      const box = ev.target.closest('input[data-model]');
+      if (!box || pick.mode !== 'selected' || pick.saving) return;
+      const id = box.getAttribute('data-model');
+      if (box.checked) pick.chosen.add(id); else pick.chosen.delete(id);
+      box.closest('.mm-item').classList.toggle('off', !box.checked);
+      update();
+    });
+    // Select all / none act on the models the filter shows.
+    const shownIDs = () => $$('#mmList input[data-model]', body).map((x) => x.getAttribute('data-model'));
+    $('#mmAll', body).addEventListener('click', () => { shownIDs().forEach((id) => { if (known.has(id)) pick.chosen.add(id); }); renderList(); update(); });
+    $('#mmNone', body).addEventListener('click', () => { shownIDs().forEach((id) => pick.chosen.delete(id)); renderList(); update(); });
+    renderList();
+    update();
+
+    modalLocal = async (id) => {
+      if (id !== 'save' || pick.saving) return;
+      const btn = $('#modal [data-modal-local="save"]');
+      pick.saving = true;
+      setBusy(btn, true, t('save'));
+      update();
+      try {
+        await request(API + 'account', { method: 'POST', body: { auth_index: a.auth_index, model_mode: pick.mode, enabled_models: Array.from(pick.chosen) } });
+        if (alive()) closeModal(null);
+        toast(t('models_saved'));
+        loadState({ silent: true, skipUsage: true });
+      } catch (e) {
+        pick.saving = false;
+        if (!alive()) { failed(e); return; }
+        setBusy(btn, false);
+        if (e instanceof AuthError) { closeModal(null); needKey(); return; }
+        update();
+        toast((e && e.message) || String(e), 'error');
+      }
+    };
+  }
+
+  // ---------- CPA OAuth sign-in ----------
+  // CPA's "OAuth login" opens …/login#state=<state>. The key is checked here and
+  // staged in the plugin; CPA's own status poll (driven from this page as well,
+  // so closing CPA's dialog doesn't matter) then collects it and saves the file.
+
+  const login = loginHash ? { state: loginHash[1], phase: 'checking', msg: '', name: '', expires: null, polls: 0, timer: 0, slow: false, focused: false } : null;
+
+  function loginFrom(info) {
+    if (!login) return;
+    const d = info && info.expires_at ? new Date(info.expires_at) : null;
+    if (d && !isNaN(d.getTime())) login.expires = d;
+    if (info && (info.label || info.name)) login.name = info.label || info.name;
+    const s = (info && info.status) || 'expired';
+    if (s === 'pending') login.phase = 'pending';
+    else if (s === 'checking') {
+      // Another tab is verifying this session. Don't offer a second submit.
+      login.phase = 'checking';
+      setTimeout(() => { if (login.phase === 'checking') loginInspect(); }, 1500);
+    } else if (s === 'ready' || s === 'delivered') { login.phase = 'saving'; pollCPA(); }
+    else if (s === 'cancelled') login.phase = 'cancelled';
+    else if (s === 'error') { login.phase = 'error'; login.msg = (info && info.message) || ''; }
+    else login.phase = 'expired';
+    renderAdd();
+    if (login.phase === 'pending' && !login.focused) { login.focused = true; focusAdd(); }
+  }
+  async function loginInspect() {
+    if (!login) return;
+    try {
+      const info = await request(API + 'oauth-session', { method: 'POST', body: { state: login.state } });
+      if (login.phase !== 'cancelled' && login.phase !== 'done') loginFrom(info);
+    } catch (e) {
+      if (e instanceof AuthError) { needKey(); return; }
+      if (e.status === 404 || e.status === 410) login.phase = 'expired';
+      else { login.phase = 'error'; login.msg = (e && e.message) || ''; }
+      renderAdd();
+    }
+  }
+  async function loginSubmit() {
+    if (!login || login.phase !== 'pending') return;
+    const body = addBody();
+    if (!body) return;
+    body.state = login.state;
+    login.phase = 'submitting';
+    login.msg = '';
+    renderAdd();
+    try {
+      const r = await request(API + 'oauth-complete', { method: 'POST', body });
+      resetAdd();
+      login.name = (r && (r.label || r.email || r.name)) || '';
+      login.phase = 'saving';
+      renderAdd();
+      pollCPA();
+    } catch (e) {
+      if (e instanceof AuthError) { login.phase = 'pending'; renderAdd(); needKey(); return; }
+      if (e.status === 409 || e.status === 410) { await loginInspect(); return; }
+      login.phase = 'pending';
+      login.msg = (e && e.message) || '';
+      renderAdd();
+      try { keyInput().focus(); } catch (e2) { /* hidden */ }
+    }
+  }
+  function pollCPA() {
+    if (!login || login.timer) return;
+    login.polls = 0;
+    const tick = async () => {
+      login.timer = 0;
+      if (login.phase !== 'saving') return;
+      login.polls++;
+      let r = null;
+      try {
+        r = await request(MGMT + '/get-auth-status?state=' + encodeURIComponent(login.state));
+      } catch (e) {
+        if (e instanceof AuthError) { needKey(); return; }
+        r = null; // a network hiccup: keep polling
+      }
+      const s = r && r.status;
+      if (s === 'ok') { loginFinished(); return; }
+      if (s === 'error') {
+        // Only CPA's own "ok" means the account was saved; an error (for
+        // instance "Failed to save authentication tokens") is shown as is.
+        let info = null;
+        try { info = await request(API + 'oauth-session', { method: 'POST', body: { state: login.state } }); } catch (e2) { info = null; }
+        if (info && (info.status === 'expired' || info.status === 'cancelled')) { loginFrom(info); return; }
+        login.phase = 'error';
+        login.msg = (r && r.error) || '';
+        renderAdd();
+        return;
+      }
+      if (login.polls === 60 && !login.slow) { login.slow = true; renderAdd(); }
+      login.timer = setTimeout(tick, 1500);
+    };
+    login.timer = setTimeout(tick, 300);
+  }
+  function dropLoginHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sandboxed */ }
+  }
+  function loginFinished() {
+    if (!login) return;
+    login.phase = 'done';
+    login.slow = false;
+    dropLoginHash();
+    renderAdd();
+    try { $('#loginClose').focus({ preventScroll: true }); } catch (e) { /* hidden */ }
+  }
+  async function loginCancel() {
+    if (!login || (login.phase !== 'checking' && login.phase !== 'pending')) return;
+    const btn = $('#addCancel');
+    btn.disabled = true;
+    try {
+      await request(API + 'oauth-cancel', { method: 'POST', body: { state: login.state } });
+      // Tell CPA as well, so its OAuth dialog stops waiting.
+      try { await request(MGMT + '/oauth-session?state=' + encodeURIComponent(login.state), { method: 'DELETE' }); } catch (e2) { /* CPA ends it on its next poll anyway */ }
+      login.phase = 'cancelled';
+      dropLoginHash();
+      renderAdd();
+    } catch (e) {
+      if (e instanceof AuthError) { needKey(); return; }
+      if (e.status === 409 || e.status === 410) { await loginInspect(); return; }
+      failed(e);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  // Scripts may close a tab that a script opened (CPA's OAuth button does);
+  // otherwise the browser ignores it and says nothing.
+  function closePage() {
+    try { window.close(); } catch (e) { /* refused */ }
+    setTimeout(() => { if (!window.closed) toast(t('login_close_fail'), 'warning'); }, 400);
+  }
+
+  // ---------- wiring ----------
+
+  function rowAccount(el) {
+    const row = el.closest('.row');
+    return row ? state.accounts.find((x) => x.auth_index === row.getAttribute('data-index')) : null;
+  }
+  function refreshRelative() {
+    $$('[data-at]').forEach((el) => {
+      const d = new Date(el.getAttribute('data-at'));
+      if (isNaN(d.getTime())) return;
+      const rel = relTime(d);
+      if (el.classList.contains('tile-reset')) { el.textContent = t('tile_reset', { rel }); return; }
+      const diff = d.getTime() - Date.now();
+      el.textContent = t('resets_rel', { rel });
+      el.classList.toggle('soon', diff > 0 && diff < 3600 * 1000);
+    });
+  }
+
+  function wire() {
+    $$('[data-icon]').forEach((el) => { el.outerHTML = icon(el.getAttribute('data-icon')); });
+    const repo = $('#repoLink');
+    if (repo && !/^https:\/\/github\.com\//.test(repo.getAttribute('href') || '')) repo.remove();
+    $$('#langSeg [data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.getAttribute('data-lang'))));
+    $('#refreshAll').addEventListener('click', () => loadState({}));
+    $('#search').addEventListener('input', () => renderAccounts(false));
+
+    $$('[data-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.getAttribute('data-toggle'));
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.innerHTML = icon(show ? 'eyeOff' : 'eye');
+      btn.setAttribute('data-i18n-label', show ? 'hide_key' : 'show_key');
+      applyI18n();
+    }));
+
+    // add-account dialog
+    $('#addOpen').addEventListener('click', (ev) => openAdd(ev.currentTarget));
+    $('#addClose').addEventListener('click', closeAdd);
+    $('#addCancel').addEventListener('click', () => { if (MODE === 'login') loginCancel(); else closeAdd(); });
+    $('#addSubmit').addEventListener('click', addSubmit);
+    $('#loginClose').addEventListener('click', closePage);
+    $('#addDialog').addEventListener('mousedown', (ev) => { addDown = ev.target; });
+    $('#addDialog').addEventListener('click', (ev) => {
+      // Only a click that starts and ends on the backdrop closes it — not a
+      // text selection dragged out of a field.
+      if (MODE === 'panel' && ev.target === addDown && ev.target.classList.contains('modal-overlay')) closeAdd();
+    });
+    $$('#addTabs [data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.getAttribute('data-tab'))));
+    $('#addTabs').addEventListener('keydown', (ev) => {
+      const order = ['browser', 'key', 'json'];
+      let i = order.indexOf(tab);
+      if (ev.key === 'ArrowRight') i = (i + 1) % order.length;
+      else if (ev.key === 'ArrowLeft') i = (i + order.length - 1) % order.length;
+      else if (ev.key === 'Home') i = 0;
+      else if (ev.key === 'End') i = order.length - 1;
+      else return;
+      ev.preventDefault();
+      setTab(order[i]);
+      $('#addTabs [data-tab="' + order[i] + '"]').focus();
+    });
+    ['#apiKey', '#browserKey'].forEach((sel) => {
+      $(sel).addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); addSubmit(); } });
+    });
+    ['#apiKey', '#browserKey', '#authJson'].forEach((sel) => {
+      $(sel).addEventListener('input', () => { if (addMsg) { addMsg = ''; renderAdd(); } });
+    });
+    $('#copyAuthUrl').addEventListener('click', () => copy($('#authUrl').value));
+    $('#newAuthUrl').addEventListener('click', () => { newAuthLink(); toast(t('new_link_ok')); });
+    $('#authUrl').addEventListener('focus', (ev) => ev.target.select());
+    $('#openAuth').addEventListener('click', () => {
+      setTimeout(() => { const k = $('#browserKey'); if (!k.disabled) k.focus({ preventScroll: true }); }, 300);
+    });
+
+    $('#accounts').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      if (act === 'add') { openAdd(btn); return; }
+      if (act === 'enter-key') { askKey(); return; }
+      if (act === 'retry') { loadState({}); return; }
+      const a = rowAccount(btn);
+      if (!a) return;
+      if (act === 'usage') loadUsage(a);
+      else if (act === 'models') showModels(a);
+      else if (act === 'edit') editAccount(a);
+      else if (act === 'delete') removeAccount(a);
+    });
+    $('#accounts').addEventListener('change', (ev) => {
+      const input = ev.target.closest('input[data-act="enable"]');
+      if (!input) return;
+      const a = rowAccount(input);
+      if (a) setEnabled(a, input.checked, input);
+    });
+
+    let modalDown = null;
+    $('#modal').addEventListener('mousedown', (ev) => { modalDown = ev.target; });
+    $('#modal').addEventListener('click', (ev) => {
+      const c = ev.target.closest('[data-copy]');
+      if (c) { copy(c.getAttribute('data-copy')); return; }
+      if ((ev.target === modalDown && ev.target.classList.contains('modal-overlay')) || ev.target.closest('[data-close]')) { closeModal(null); return; }
+      const l = ev.target.closest('[data-modal-local]');
+      if (l) { if (modalLocal) modalLocal(l.getAttribute('data-modal-local')); return; }
+      const b = ev.target.closest('[data-modal-act]');
+      if (b) finishModal(b.getAttribute('data-modal-act'));
+    });
+    $('#modal').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' && ev.target.matches('input:not([type=checkbox]):not([data-no-enter])')) {
+        ev.preventDefault();
+        const primary = $('#modal .modal-footer [data-modal-act].btn-primary, #modal .modal-footer [data-modal-act].btn-danger');
+        if (primary) finishModal(primary.getAttribute('data-modal-act'));
+      }
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape') return;
+      // Esc in a filled filter box clears it first.
+      const el = ev.target;
+      if (el && el.matches && el.matches('input[data-no-enter]') && el.value) {
+        ev.preventDefault();
+        el.value = '';
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      if (!$('#modal').hidden) { closeModal(null); return; }
+      if (addOpen) closeAdd();
+    });
+
+    // Follow CPA: its theme always, its language unless switched here; a
+    // language change in CPA drops the manual choice.
+    const pr = parentRoot();
+    if (pr && typeof MutationObserver !== 'undefined') {
+      let parentLang = pr.getAttribute('lang');
+      try {
+        new MutationObserver(() => {
+          applyTheme();
+          const pl = pr.getAttribute('lang');
+          if (pl === parentLang) return;
+          parentLang = pl;
+          try { localStorage.removeItem(LANG_KEY); } catch (e) { /* private mode */ }
+          const next = currentLang();
+          if (next !== lang) { lang = next; render(false); }
+        }).observe(pr, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+      } catch (e) { /* not observable */ }
+    }
+    if (!pr && window.matchMedia) {
+      try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { /* old browser */ }
+    }
+    setInterval(refreshRelative, 30000);
+    setInterval(() => {
+      if (MODE === 'panel' && document.visibilityState === 'visible' && !state.needKey && state.loaded && $('#modal').hidden && !addOpen) loadState({ silent: true });
+    }, 5 * 60 * 1000);
+  }
+
+  applyTheme();
+  wire();
+  newAuthLink();
+  setTab('browser');
+  render(false);
+  syncInert();
+  if (MODE === 'login') {
+    if (login) {
+      loginInspect();
+      window.addEventListener('beforeunload', (ev) => {
+        if (login.phase === 'submitting' || login.phase === 'saving') { ev.preventDefault(); ev.returnValue = ''; }
+      });
+    }
+  } else {
+    loadState({ fresh: true });
+  }
+})();
+</script>
+</body>
+</html>
