@@ -39,6 +39,9 @@ jobs:
           - { goos: darwin, goarch: amd64, runner: macos-15, ext: dylib, cc: "clang -arch x86_64" }
           - { goos: darwin, goarch: arm64, runner: macos-15, ext: dylib, cc: "clang -arch arm64" }
           - { goos: windows, goarch: amd64, runner: windows-2025, ext: dll, cc: gcc }
+          # The Windows runner has no arm64 C toolchain, so the arm64 DLL is
+          # cross-compiled on the x64 runner through zig's bundled mingw-w64.
+          - { goos: windows, goarch: arm64, runner: windows-2025, ext: dll, zig: aarch64-windows-gnu }
     runs-on: ${{ matrix.runner }}
     defaults:
       run:
@@ -101,6 +104,19 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # CPA's plugin store requires every platform below. Refuse to publish a
+      # release that lacks one instead of finding out at store review.
+      - name: Platform coverage
+        working-directory: dist
+        run: |
+          missing=0
+          for target in darwin_amd64 darwin_arm64 linux_amd64 linux_arm64 windows_amd64 windows_arm64; do
+            if ! ls "${PLUGIN_ID}"_*_"${target}".zip > /dev/null 2>&1; then
+              echo "::error::no archive for ${target}"
+              missing=1
+            fi
+          done
+          exit "$missing"
       - name: Checksums
         working-directory: dist
         run: |
