@@ -39,7 +39,7 @@ go run ./.github/scripts/package-release.go -library commandcode-studio.so \
   -archive commandcode-studio_0.3.4_linux_amd64.zip
 ```
 
-推送 `vX.Y.Z` 标签后由 `.github/workflows/release.yml` 构建 linux/amd64、linux/arm64、darwin/amd64、darwin/arm64、windows/amd64 并发布 Release。
+推送 `vX.Y.Z` 标签后由 `.github/workflows/release.yml` 构建 linux/amd64、linux/arm64、darwin/amd64、darwin/arm64、windows/amd64、windows/arm64 并发布 Release。
 
 ### 致谢
 
