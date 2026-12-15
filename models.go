@@ -332,7 +332,7 @@ func (p *pluginRuntime) planModelsFor(s *requestScope, stored map[string]any) ([
 	}
 	extra, okExtra := p.knownExtra(key)
 	if !okExtra {
-		if c, err := s.accountJSON("/alpha/billing/credits", key, 5*time.Second); err == nil {
+		if c, err := s.accountJSON("/v1/billing/credits", key, 5*time.Second); err == nil {
 			extra = hasExtra(c)
 			p.rememberExtra(key, extra)
 		}

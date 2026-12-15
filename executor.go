@@ -163,17 +163,18 @@ func sanitizeClaude(body map[string]any) {
 
 // upstreamRequest is the request for the call's route.
 func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.Header, []byte) {
+	srcBody := withoutBillingLine(c.body)
 	switch c.via {
 	case viaGenerate:
-		chat := c.body
+		chat := srcBody
 		if c.in == "claude" {
-			chat = messagesToChat(c.body, c.model, true)
+			chat = messagesToChat(srcBody, c.model, true)
 		}
 		return generateURL, generateHeaders(c.key, p.session, c.zdr), encodeJSON(generateBody(chat, c.model, p.now()))
 	case viaMessages:
 		var body map[string]any
 		if c.in == "claude" {
-			body, _ = clone(c.body).(map[string]any)
+			body, _ = clone(srcBody).(map[string]any)
 			body["model"] = c.model
 			sanitizeClaude(body)
 			if c.stream {
@@ -182,7 +183,7 @@ func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.
 				delete(body, "stream")
 			}
 		} else {
-			src, _ := clone(c.body).(map[string]any)
+			src, _ := clone(srcBody).(map[string]any)
 			body = p.chatToMessages(src, c.model, c.stream)
 		}
 		h := providerHeaders(c.key)
@@ -203,10 +204,10 @@ func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.
 	}
 	var body map[string]any
 	if c.in == "openai" {
-		body, _ = clone(c.body).(map[string]any)
+		body, _ = clone(srcBody).(map[string]any)
 		body["model"] = c.model
 	} else {
-		body = messagesToChat(c.body, c.model, c.stream)
+		body = messagesToChat(srcBody, c.model, c.stream)
 	}
 	p.providerBody(body, c.model)
 	c.ownUsage = false
@@ -237,7 +238,7 @@ func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.
 }
 
 // open sends the call upstream until Command Code takes it: once more with
-// reasoning given back when a model asks for it, through /alpha/generate
+// reasoning given back when a model asks for it, through /v1/generate
 // when the Provider API turns a Go plan away, and without betas when they
 // are refused.
 func (p *pluginRuntime) open(s *requestScope, c *execCall) (*http.Response, error) {
@@ -278,7 +279,7 @@ func (p *pluginRuntime) open(s *requestScope, c *execCall) (*http.Response, erro
 	return nil, failure(502, "Command Code refused the request")
 }
 
-// generateEvents are the events a /alpha/generate reply starts with, read
+// generateEvents are the events a /v1/generate reply starts with, read
 // up to its first output so a refusal is still an HTTP error.
 func generateEvents(body io.Reader) (*ndjsonReader, []map[string]any, error) {
 	r := newNDJSONReader(body)

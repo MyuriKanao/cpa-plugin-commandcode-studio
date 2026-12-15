@@ -2,22 +2,21 @@ package main
 
 import "regexp"
 
-// Tables based on magpie-community/plugins packages/commandcode/index.mjs
-// (@magpie-community/opencode-commandcode-auth v0.1.24).
+// Command Code API endpoints, CLI headers version, and model/plan tables.
 
 const (
 	apiBase      = "https://api.commandcode.ai"
 	studioBase   = "https://commandcode.ai"
 	providerBase = apiBase + "/provider/v1"
-	cliVersion   = "1.72.2"
+	cliVersion   = "1.96.1"
 	// defaultMaxTokens is the CLI's max_tokens when none is asked.
 	defaultMaxTokens = 64000
-	// maxOutputTokens is the most max_tokens /alpha/generate takes for any model.
+	// maxOutputTokens is the most max_tokens /v1/generate takes for any model.
 	maxOutputTokens = 200000
 	// TypeSafe's System One decision model, asked at /provider/v1/systemone.
 	jevID        = "typesafe/jev"
 	systemOneURL = providerBase + "/systemone"
-	systemOneCLI = "1.88.2"
+	systemOneCLI = "1.96.1"
 	// noThought is the reasoning an assistant message without any is sent back with.
 	noThought = "."
 )

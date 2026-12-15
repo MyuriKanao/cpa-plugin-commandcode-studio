@@ -31,9 +31,9 @@ func newFakeHost() *fakeHost {
 		stream: map[string]string{},
 		reply: func(path string) (int, string) {
 			switch path {
-			case "/alpha/whoami":
+			case "/v1/whoami":
 				return 200, `{"user":{"id":"u1","email":"kano@example.com","userName":"kano"}}`
-			case "/alpha/billing/subscriptions":
+			case "/v1/billing/subscriptions":
 				return 200, `{"data":[]}`
 			}
 			return 500, `{"error":"offline"}`

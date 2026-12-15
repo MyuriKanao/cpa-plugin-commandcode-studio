@@ -18,7 +18,7 @@ const (
 	// planTrust is how long a plan learned in memory beats the saved one.
 	planTrust = 6 * time.Hour
 	// goMarkKeep is how long a key the Provider API refused as Go stays routed
-	// to /alpha/generate before the Provider API is tried again.
+	// to /v1/generate before the Provider API is tried again.
 	goMarkKeep = time.Hour
 )
 
@@ -111,7 +111,7 @@ func (s *requestScope) accountJSON(path, key string, timeout time.Duration) (map
 // keyRefused says Command Code turns the key away for good: whoami, which
 // answers every key it knows, refuses it.
 func (s *requestScope) keyRefused(key string) bool {
-	_, err := s.accountJSON("/alpha/whoami", key, 10*time.Second)
+	_, err := s.accountJSON("/v1/whoami", key, 10*time.Second)
 	if err == nil {
 		return false
 	}
@@ -126,7 +126,7 @@ func (s *requestScope) whoami(key string) (map[string]any, error) {
 	const tries = 4
 	var last error
 	for try := 0; try < tries; try++ {
-		r, err := s.accountJSON("/alpha/whoami", key, 15*time.Second)
+		r, err := s.accountJSON("/v1/whoami", key, 15*time.Second)
 		if err == nil {
 			user := object(r["user"])
 			if user == nil {
@@ -157,7 +157,7 @@ func (s *requestScope) whoami(key string) (map[string]any, error) {
 
 // subscriptionOf is the account's plan; nil when it can't be read.
 func (s *requestScope) subscriptionOf(key string, timeout time.Duration) *subscription {
-	r, err := s.accountJSON("/alpha/billing/subscriptions", key, timeout)
+	r, err := s.accountJSON("/v1/billing/subscriptions", key, timeout)
 	if err != nil {
 		return nil
 	}
@@ -270,7 +270,7 @@ func (p *pluginRuntime) knownExtra(key string) (bool, bool) {
 }
 
 // markGo routes a key the Provider API refused as a Go plan's to
-// /alpha/generate for a while.
+// /v1/generate for a while.
 func (p *pluginRuntime) markGo(key string) {
 	p.cmu.Lock()
 	p.goKeys[digest(key)] = p.now()
@@ -487,7 +487,7 @@ func (p *pluginRuntime) usage(s *requestScope, key string, saved *subscription) 
 	}
 	subCh := make(chan *subscription, 1)
 	go func() { subCh <- p.subscriptionNow(s, key, wait) }()
-	c, credErr := s.accountJSON("/alpha/billing/credits", key, 12*time.Second)
+	c, credErr := s.accountJSON("/v1/billing/credits", key, 12*time.Second)
 	sub := <-subCh
 	if sub == nil {
 		sub = saved

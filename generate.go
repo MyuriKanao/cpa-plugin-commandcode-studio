@@ -7,11 +7,11 @@ import (
 	"time"
 )
 
-// The Go plan has no provider API: its chats go to /alpha/generate as the
+// The Go plan has no provider API: its chats go to /v1/generate as the
 // Command Code CLI sends them, and come back as NDJSON events.
 
 const (
-	generateURL = apiBase + "/alpha/generate"
+	generateURL = apiBase + "/v1/generate"
 	// goWorkingDir is the working directory the CLI would report: CPA runs
 	// as root in its container, with no project behind a request.
 	goWorkingDir = "/root"
@@ -40,7 +40,7 @@ func isJSONNumber(v any) bool {
 	return false
 }
 
-// generateBody is the CLI's /alpha/generate request for a chat completion
+// generateBody is the CLI's /v1/generate request for a chat completion
 // request (index.mjs generateBody).
 func generateBody(chat map[string]any, model string, now time.Time) map[string]any {
 	var system []string
@@ -141,6 +141,7 @@ func generateBody(chat map[string]any, model string, now time.Time) map[string]a
 		if google {
 			schema = googleSchema(schema)
 		}
+		schema = noSurrogatePatterns(schema)
 		tools = append(tools, map[string]any{"name": str(fn["name"]), "description": str(fn["description"]), "input_schema": schema})
 	}
 	maxTokens := intOf(chat["max_completion_tokens"])
@@ -207,6 +208,7 @@ func generateHeaders(key, session string, zdr bool) http.Header {
 	h.Set("User-Agent", "cli")
 	h.Set("x-command-code-version", cliVersion)
 	h.Set("x-cli-environment", "production")
+	h.Set("x-cli-surface", "cli")
 	h.Set("x-project-slug", "root")
 	h.Set("x-taste-learning", "false")
 	h.Set("x-session-id", session)
@@ -237,7 +239,7 @@ func usageOfGenerate(t map[string]any, cacheWrite int64) map[string]any {
 	}
 }
 
-// pumpGenerate makes /alpha/generate events into chat chunks (index.mjs
+// pumpGenerate makes /v1/generate events into chat chunks (index.mjs
 // events and generate). pending are the events already read.
 func (p *pluginRuntime) pumpGenerate(r *ndjsonReader, pending []map[string]any, out chatOut, model string) error {
 	ck := &chunker{id: "chatcmpl-" + randomHex(24), model: model, created: p.now().Unix()}

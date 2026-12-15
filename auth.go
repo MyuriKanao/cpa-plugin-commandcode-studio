@@ -150,7 +150,7 @@ func applySub(stored map[string]any, sub *subscription) {
 
 // whoamiOnce asks whoami once; refresh runs again later anyway.
 func (s *requestScope) whoamiOnce(key string) (map[string]any, error) {
-	r, err := s.accountJSON("/alpha/whoami", key, 15*time.Second)
+	r, err := s.accountJSON("/v1/whoami", key, 15*time.Second)
 	if err != nil {
 		return nil, err
 	}
