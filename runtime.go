@@ -38,7 +38,7 @@ const (
 // CPA's plugin store only loads a library whose reported version is the
 // release's own.
 var (
-	pluginVersion = "0.3.4"
+	pluginVersion = "0.3.7"
 	// projectRepo is the plugin's own GitHub repository: reported to CPA and
 	// linked from the page footer (the link is left out while it is empty).
 	projectRepo = "https://github.com/MyuriKanao/cpa-plugin-commandcode-studio"
@@ -163,6 +163,9 @@ type rpcRequest struct {
 	SourceFormat string `json:"SourceFormat"`
 	Stream       bool   `json:"Stream"`
 	Payload      []byte `json:"Payload"`
+
+	// CPA preserves the client body here when translating to a plugin format.
+	OriginalRequest []byte `json:"OriginalRequest"`
 
 	// quota.* requests use snake_case keys.
 	SnakeStorage []byte `json:"storage_json"`

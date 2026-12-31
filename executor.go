@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"io"
 	"net/http"
 	"strings"
@@ -35,6 +36,10 @@ type execCall struct {
 	zdr      bool
 	via      route
 	ownUsage bool // the usage chunk was asked for by the plugin, not the client
+
+	original  []byte // before CPA translated the client request
+	metadata  map[string]any
+	sessionID string // fixed for every Provider API attempt of this call
 }
 
 func normFormat(f string) string {
@@ -83,7 +88,7 @@ func (p *pluginRuntime) prepare(s *requestScope, req rpcRequest, stream bool) (*
 	}
 	c := &execCall{
 		key: key, stored: stored, model: model, shown: shown, in: in, out: out, stream: stream,
-		body: body, headers: headerOf(req.Headers), zdr: boolOf(stored["zdr"]),
+		body: body, headers: headerOf(req.Headers), metadata: req.Metadata, zdr: boolOf(stored["zdr"]),
 	}
 	saved := ""
 	if sub := savedSub(stored); sub != nil {
@@ -105,6 +110,9 @@ func (p *pluginRuntime) prepare(s *requestScope, req rpcRequest, stream bool) (*
 		c.via = viaChat
 	default:
 		c.via = viaMessages
+	}
+	if c.via != viaGenerate && !bytes.Equal(req.OriginalRequest, req.Payload) {
+		c.original = req.OriginalRequest
 	}
 	return c, nil
 }
@@ -164,14 +172,27 @@ func sanitizeClaude(body map[string]any) {
 // upstreamRequest is the request for the call's route.
 func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.Header, []byte) {
 	srcBody := withoutBillingLine(c.body)
-	switch c.via {
-	case viaGenerate:
+	if c.via == viaGenerate {
 		chat := srcBody
 		if c.in == "claude" {
 			chat = messagesToChat(srcBody, c.model, true)
 		}
 		return generateURL, generateHeaders(c.key, p.session, c.zdr), encodeJSON(generateBody(chat, c.model, p.now()))
-	case viaMessages:
+	}
+	if c.sessionID == "" {
+		c.sessionID = c.providerSessionID()
+		c.original = nil
+	}
+	h := providerHeaders(c.key)
+	h.Set(providerSessionHeader, c.sessionID)
+	h.Set("Content-Type", "application/json")
+	if c.stream {
+		h.Set("Accept", "text/event-stream")
+	}
+	if c.zdr {
+		h.Set("x-cmd-zdr", "1")
+	}
+	if c.via == viaMessages {
 		var body map[string]any
 		if c.in == "claude" {
 			body, _ = clone(srcBody).(map[string]any)
@@ -186,19 +207,11 @@ func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.
 			src, _ := clone(srcBody).(map[string]any)
 			body = p.chatToMessages(src, c.model, c.stream)
 		}
-		h := providerHeaders(c.key)
-		h.Set("Content-Type", "application/json")
 		h.Set("anthropic-version", firstNonEmpty(c.headers.Get("anthropic-version"), anthropicVersion))
 		if !noBeta {
 			if beta := forwardBetas(c.headers.Values("anthropic-beta")); beta != "" {
 				h.Set("anthropic-beta", beta)
 			}
-		}
-		if c.stream {
-			h.Set("Accept", "text/event-stream")
-		}
-		if c.zdr {
-			h.Set("x-cmd-zdr", "1")
 		}
 		return messagesURL, h, encodeJSON(body)
 	}
@@ -225,14 +238,6 @@ func (p *pluginRuntime) upstreamRequest(c *execCall, noBeta bool) (string, http.
 	} else {
 		delete(body, "stream")
 		delete(body, "stream_options")
-	}
-	h := providerHeaders(c.key)
-	h.Set("Content-Type", "application/json")
-	if c.stream {
-		h.Set("Accept", "text/event-stream")
-	}
-	if c.zdr {
-		h.Set("x-cmd-zdr", "1")
 	}
 	return chatURL, h, encodeJSON(body)
 }

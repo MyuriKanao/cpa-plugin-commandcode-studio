@@ -12,6 +12,8 @@
 - 提供方 / 凭据类型：`commandcode`
 - 请求格式：OpenAI Chat Completions、Anthropic Messages
 
+使用 [Provider API](https://commandcode.ai/docs/provider#session-id) 时，插件优先使用客户端请求头或请求体中的会话 ID，其次使用 CPA 的会话标识。两者都缺失时，插件会尝试根据调用方和首条用户消息推断会话。如果多段对话可能以相同内容开场，请为每段对话设置不同的 `CommandCode-Session-Id`，并在后续请求中复用。
+
 ### 功能
 
 - 账号管理：添加、启用 / 停用、编辑备注名 / 模型前缀 / ZDR、删除
@@ -34,9 +36,9 @@
 
 ```sh
 CGO_ENABLED=1 go build -trimpath -buildmode=c-shared \
-  -ldflags "-s -w -X main.pluginVersion=0.3.4" -o commandcode-studio.so .
+  -ldflags "-s -w -X main.pluginVersion=0.3.7" -o commandcode-studio.so .
 go run ./.github/scripts/package-release.go -library commandcode-studio.so \
-  -archive commandcode-studio_0.3.4_linux_amd64.zip
+  -archive commandcode-studio_0.3.7_linux_amd64.zip
 ```
 
 推送 `vX.Y.Z` 标签后由 `.github/workflows/release.yml` 构建 linux/amd64、linux/arm64、darwin/amd64、darwin/arm64、windows/amd64、windows/arm64 并发布 Release。
@@ -56,6 +58,8 @@ MIT，见 [LICENSE](LICENSE)。
 - Plugin id: `commandcode-studio`
 - Provider / credential type: `commandcode`
 - Request formats: OpenAI Chat Completions, Anthropic Messages
+
+For the [Provider API](https://commandcode.ai/docs/provider#session-id), the plugin prefers a session ID from the client headers or body, then CPA's session identity. If neither is available, it tries to infer the conversation from the caller and first user message. If chats may start identically, send a distinct `CommandCode-Session-Id` per conversation and reuse it on subsequent turns.
 
 ### Features
 
